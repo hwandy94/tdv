@@ -1,0 +1,1387 @@
+/* === Theme 1: 暖陽晨光 (Archival Warm Sunlit Ivory Paper) === */
+    :root,
+    [data-theme="joy"] {
+      --bg-page: #F5EFE4;
+      --bg-sea: #F5EFE4;
+      --bg-paper: #FAF6EE;
+      --bg-card: #FAF6EE;
+      --bg-card-solid: #F3ECE0;
+      --bg-subtle: #ECE3D3;
+      --bg-popover: #FAF6EE;
+      --bg-sheet: #FAF6EE;
+      --bg-drawer: #F5EFE4;
+      --bg-header: rgba(245, 239, 228, 0.94);
+      --text-main: #241C14;
+      --text-muted: #5C4E3E;
+      --text-verse-num: #8C4E26;
+      --border-soft: rgba(92, 70, 44, 0.14);
+      --border-line: rgba(92, 70, 44, 0.16);
+      --border-sheet: rgba(92, 70, 44, 0.24);
+      --accent: #94461E;
+      --accent-2: #B97843;
+      --on-accent: #FFFFFF;
+      --accent-soft: rgba(148, 70, 30, 0.10);
+      --accent-hover: rgba(148, 70, 30, 0.20);
+      --hebrew-color: #743616;
+      --paper-shadow: 0 10px 30px -14px rgba(44, 30, 14, 0.12), 0 2px 8px -2px rgba(44, 30, 14, 0.06);
+      --land-shadow: 0 0 0 1px rgba(92, 70, 44, 0.14), 0 12px 40px -18px rgba(44, 30, 14, 0.16);
+      --sheet-shadow: 0 -14px 44px -6px rgba(32, 22, 10, 0.24), 0 18px 50px -10px rgba(32, 22, 10, 0.26);
+      --seg-bg: rgba(92, 70, 44, 0.10);
+      --seg-active-bg: #FAF6EE;
+      --seg-active-text: #7D3916;
+      --seg-active-shadow: 0 2px 6px rgba(44, 30, 14, 0.12);
+      --toast-bg: #241C14;
+      --toast-text: #FAF6EE;
+      --temple-gold-1: #947630;
+      --temple-gold-2: #CFAF5E;
+      --temple-gold-3: #826626;
+      --temple-wing-opacity: 0.14;
+      --temple-center-opacity: 0.105;
+      --temple-wing-glow: drop-shadow(0 0 8px rgba(180, 148, 68, 0.10));
+      --temple-hairline: rgba(154, 124, 52, 0.34);
+    }
+
+    /* === Theme 2: 黑色莊嚴 (Quiet Midnight Sanctuary) === */
+    [data-theme="dark-joy"] {
+      --bg-page: #0F0E0C;
+      --bg-sea: #0F0E0C;
+      --bg-paper: #181613;
+      --bg-card: #1D1A16;
+      --bg-card-solid: #1D1A16;
+      --bg-subtle: #28241E;
+      --bg-popover: #1C1915;
+      --bg-sheet: #181613;
+      --bg-drawer: #0F0E0C;
+      --bg-header: rgba(15, 14, 12, 0.94);
+      --text-main: #EFEAE0;
+      --text-muted: #B0A594;
+      --text-verse-num: #E5AC76;
+      --border-soft: rgba(229, 198, 152, 0.11);
+      --border-line: rgba(229, 198, 152, 0.13);
+      --border-sheet: rgba(242, 173, 99, 0.28);
+      --accent: #F2AD63;
+      --accent-2: #D9A05B;
+      --on-accent: #18120A;
+      --accent-soft: rgba(242, 173, 99, 0.15);
+      --accent-hover: rgba(242, 173, 99, 0.26);
+      --hebrew-color: #FDD8A4;
+      --paper-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 198, 152, 0.06);
+      --land-shadow: 0 0 0 1px rgba(229, 198, 152, 0.11), 0 16px 48px -18px rgba(0, 0, 0, 0.72);
+      --sheet-shadow: 0 -16px 52px -4px rgba(0, 0, 0, 0.84), 0 20px 60px -10px rgba(0, 0, 0, 0.86);
+      --seg-bg: rgba(229, 198, 152, 0.09);
+      --seg-active-bg: rgba(242, 173, 99, 0.22);
+      --seg-active-text: #FFD9AD;
+      --seg-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
+      --toast-bg: #EFEAE0;
+      --toast-text: #181613;
+      --temple-gold-1: #C99D3B;
+      --temple-gold-2: #FAE29C;
+      --temple-gold-3: #B08224;
+      --temple-wing-opacity: 0.16;
+      --temple-center-opacity: 0.135;
+      --temple-wing-glow: drop-shadow(0 0 10px rgba(246, 208, 118, 0.16));
+      --temple-hairline: rgba(246, 210, 125, 0.34);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Sans TC', sans-serif;
+      transition: background-color 0.35s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    .note-trigger:focus-visible,
+    .verse-num:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+
+    /* === Whisper-Quiet Ambient Layer === */
+    #joyBgLayer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.55;
+      transition: opacity 0.4s ease;
+    }
+
+    body.pause-motion .aurora-orb,
+    body.pause-motion .aurora-ribbon,
+    body.pause-motion .temple-wing-left,
+    body.pause-motion .temple-wing-right {
+      animation-play-state: paused !important;
+    }
+
+    body.pause-motion #ambientCanvas {
+      opacity: 0;
+    }
+
+    [data-theme="joy"] #joyBgLayer {
+      background: radial-gradient(120% 90% at 20% 5%, #FDFBF6 0%, #F5EFE4 55%, #ECE3D3 100%);
+    }
+
+    [data-theme="dark-joy"] #joyBgLayer {
+      background: radial-gradient(120% 90% at 20% 5%, #171512 0%, #0F0E0C 58%, #090807 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(96px);
+      will-change: transform;
+      transition: background 0.5s ease;
+    }
+
+    .orb-1 {
+      width: 52vw; height: 52vw; max-width: 680px; max-height: 680px;
+      top: -18%; left: -12%;
+      background: radial-gradient(circle at 40% 40%, rgba(232, 184, 124, 0.24), transparent 72%);
+      animation: orbFloat1 30s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 48vw; height: 48vw; max-width: 620px; max-height: 620px;
+      top: 8%; right: -14%;
+      background: radial-gradient(circle at 40% 40%, rgba(228, 166, 148, 0.18), transparent 72%);
+      animation: orbFloat2 36s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 50vw; height: 50vw; max-width: 640px; max-height: 640px;
+      bottom: -22%; left: 18%;
+      background: radial-gradient(circle at 50% 50%, rgba(236, 198, 148, 0.22), transparent 72%);
+      animation: orbFloat3 34s ease-in-out infinite alternate;
+    }
+
+    [data-theme="dark-joy"] .orb-1 {
+      background: radial-gradient(circle at 40% 40%, rgba(242, 173, 99, 0.16), transparent 72%);
+    }
+    [data-theme="dark-joy"] .orb-2 {
+      background: radial-gradient(circle at 40% 40%, rgba(168, 126, 68, 0.14), transparent 72%);
+    }
+    [data-theme="dark-joy"] .orb-3 {
+      background: radial-gradient(circle at 50% 50%, rgba(124, 92, 52, 0.12), transparent 72%);
+    }
+
+    @keyframes orbFloat1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(6vw,10vh,0) scale(1.06); } }
+    @keyframes orbFloat2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-7vw,6vh,0) scale(1.08); } }
+    @keyframes orbFloat3 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(5vw,-8vh,0) scale(1.05); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .temple-wing-left, .temple-wing-right { animation: none !important; }
+    }
+
+    .font-reading { font-family: 'Noto Serif TC', Georgia, serif; }
+
+    .orig-lang-text {
+      font-family: 'SBL Hebrew', 'Ezra SIL', 'Gentium Plus', 'Noto Serif', 'Times New Roman', serif;
+      unicode-bidi: isolate;
+      color: var(--hebrew-color);
+    }
+
+    /* Solid Archival Paper Surfaces (Zero visual clutter behind scripture!) */
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--paper-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .scripture-paper {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--paper-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .subtle-surface {
+      background-color: var(--bg-subtle);
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* 100% Solid Opaque Overlays — Guaranteed Zero Text Bleed-Through */
+    .solid-sheet {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--border-sheet);
+      border-top: 3px solid var(--accent);
+      box-shadow: var(--sheet-shadow);
+    }
+
+    .solid-drawer {
+      background-color: var(--bg-drawer);
+      border-right: 1px solid var(--border-line);
+      box-shadow: 16px 0 48px -12px rgba(0, 0, 0, 0.34);
+    }
+
+    .solid-popover {
+      background-color: var(--bg-popover);
+      border-top: 1px solid var(--border-line);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Reading Progress Bar */
+    #readingProgressBar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.1s linear;
+      pointer-events: none;
+    }
+
+    /* Segmented Controls */
+    .theme-segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: var(--seg-bg);
+      border: 1px solid var(--border-line);
+    }
+
+    .theme-btn,
+    .layout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.is-active,
+    .layout-btn.is-active {
+      background-color: var(--seg-active-bg);
+      color: var(--seg-active-text);
+      box-shadow: var(--seg-active-shadow);
+    }
+
+    .theme-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .note-trigger {
+      cursor: pointer;
+      border-bottom: 2px dotted var(--accent);
+      background-color: var(--accent-soft);
+      border-radius: 4px;
+      padding: 0 3px;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .note-trigger:hover,
+    .note-trigger.active-note {
+      background-color: var(--accent-hover);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    body.hide-notes .note-trigger {
+      border-bottom-color: transparent;
+      background-color: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .verse-num {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--text-verse-num);
+      vertical-align: super;
+      margin-right: 3px;
+      margin-left: 2px;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+
+    .verse-span {
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.16s ease;
+    }
+
+    .verse-span:hover {
+      background-color: rgba(217, 155, 56, 0.065);
+    }
+
+    [data-theme="dark-joy"] .verse-span:hover {
+      background-color: rgba(244, 198, 108, 0.08);
+    }
+
+    .verse-span.verse-popover-active {
+      background-color: var(--accent-soft) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .verse-span.hl-amber { background-color: rgba(251, 191, 36, 0.24); padding: 0 2px; }
+    .verse-span.hl-sage  { background-color: rgba(16, 185, 129, 0.16); padding: 0 2px; }
+    .verse-span.hl-sky   { background-color: rgba(56, 189, 248, 0.18); padding: 0 2px; }
+
+    [data-theme="dark-joy"] .verse-span.hl-amber { background-color: rgba(251, 191, 36, 0.20); }
+    [data-theme="dark-joy"] .verse-span.hl-sage  { background-color: rgba(52, 211, 153, 0.18); }
+    [data-theme="dark-joy"] .verse-span.hl-sky   { background-color: rgba(56, 189, 248, 0.20); }
+
+    .hl-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(0, 0, 0, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark-joy"] .hl-dot {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .hl-dot:hover { transform: scale(1.14); }
+    .hl-dot.active { box-shadow: 0 0 0 2px var(--bg-card-solid), 0 0 0 3.5px var(--accent); transform: scale(1.08); }
+
+    #readingProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--temple-gold-1), var(--temple-gold-2), var(--temple-gold-3));
+      transition: width 0.08s linear;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 639px) {
+      #verseActionPopover.mobile-docked {
+        left: 50% !important;
+        top: auto !important;
+        bottom: 18px !important;
+        transform: translateX(-50%);
+        max-width: calc(100vw - 24px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      }
+    }
+
+    .verse-num:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    body.hide-verses .verse-num { display: none; }
+
+    .verse-span.verse-bookmarked {
+      background: linear-gradient(180deg, transparent 62%, var(--accent-soft) 62%);
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .verse-span.verse-bookmarked .verse-num {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-radius: 9999px;
+      padding: 0 5px;
+      font-weight: 700;
+    }
+
+    #verseActionPopover {
+      background-color: var(--bg-card-solid);
+      border-color: var(--border-line);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Verse-by-Verse Reading Layout (ideal for Psalms, Proverbs & deep study) */
+    body.layout-verse .verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55em;
+    }
+
+    body.layout-verse .verse-span {
+      display: block;
+      padding-left: 2.1em;
+      text-indent: -2.1em;
+    }
+
+    body.layout-verse .verse-num {
+      vertical-align: baseline;
+      display: inline-block;
+      min-width: 1.8em;
+      text-align: right;
+      margin-right: 0.35em;
+      margin-left: 0;
+      font-size: 0.78em;
+    }
+
+    body.layout-verse.hide-verses .verse-span {
+      padding-left: 0;
+      text-indent: 0;
+    }
+
+    html { font-size: 16px; transition: font-size 0.15s ease; }
+    html[data-size="sm"] { font-size: 14.5px; }
+    html[data-size="md"] { font-size: 16px; }
+    html[data-size="lg"] { font-size: 18.5px; }
+    html[data-size="xl"] { font-size: 21px; }
+
+    .reading-sm { font-size: 1.1rem; line-height: 2.02; }
+    .reading-md { font-size: 1.15rem; line-height: 2.12; }
+    .reading-lg { font-size: 1.18rem; line-height: 2.18; }
+    .reading-xl { font-size: 1.22rem; line-height: 2.24; }
+
+    .verse-flash { animation: flashHighlight 1.8s ease; }
+
+    @keyframes flashHighlight {
+      0% { background-color: var(--accent-hover); border-radius: 6px; }
+      100% { background-color: transparent; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* === Left Sideview Drawer === */
+    #tocModal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+    }
+    #tocBackdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.26s ease;
+    }
+    #tocModal.drawer-closed {
+      pointer-events: none;
+      visibility: hidden;
+    }
+    #tocModal.drawer-closed #tocBackdrop {
+      opacity: 0;
+    }
+    #tocDrawer {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #tocModal.drawer-closed #tocDrawer {
+      transform: translateX(-105%);
+    }
+
+    .book-chevron {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-expanded .book-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* === 100% Solid Opaque Floating Note Sheet (No Blocking Scrim!) === */
+    #noteSheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 640px) {
+      #noteSheet { padding: 0 1rem 1.25rem; }
+    }
+
+    #noteSheet.sheet-dragging {
+      transition: none !important;
+    }
+
+    #noteSheet.sheet-hidden {
+      transform: translateY(115%) !important;
+      opacity: 0 !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #sheetDragArea {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    #sheetDragArea:active {
+      cursor: grabbing;
+    }
+
+    /* Add extra bottom breathing room when Note Sheet is open so last verses remain readable above it */
+    body.note-open main {
+      padding-bottom: 24rem;
+    }
+
+    /* Back to Top FAB */
+    #backToTopBtn {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+    }
+    #backToTopBtn.fab-hidden {
+      opacity: 0;
+      transform: translateY(12px) scale(0.92);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Refined Hero Title Gradients */
+    [data-theme="joy"] #heroTitle {
+      background: linear-gradient(125deg, #241b15 0%, #8f431d 60%, #b86c39 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="dark-joy"] #heroTitle {
+      background: linear-gradient(125deg, #fff5e4 0%, #f2ad63 55%, #d9a05b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* === Subtle Temple Gold-Thread Wing Silhouette (Outer Margins Only) === */
+    #templeWingLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--temple-wing-opacity);
+      transition: opacity 0.6s ease;
+      -webkit-mask-image: radial-gradient(ellipse 84% 76% at 50% 34%, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,1) 100%);
+      mask-image: radial-gradient(ellipse 84% 76% at 50% 34%, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,1) 100%);
+    }
+
+    .temple-wing-svg {
+      position: absolute;
+      top: 48px;
+      width: min(44vw, 520px);
+      height: auto;
+      filter: var(--temple-wing-glow);
+      will-change: transform;
+    }
+
+    .temple-wing-left {
+      left: -52px;
+      transform-origin: left center;
+      animation: templeWingFloatLeft 26s ease-in-out infinite;
+    }
+
+    .temple-wing-right {
+      right: -52px;
+      transform-origin: right center;
+      animation: templeWingFloatRight 26s ease-in-out infinite;
+    }
+
+    @keyframes templeWingFloatLeft {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(6px, -8px, 0) rotate(0.9deg); }
+    }
+
+    @keyframes templeWingFloatRight {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(-6px, -8px, 0) rotate(-0.9deg); }
+    }
+
+    @media (max-width: 768px) {
+      .temple-wing-svg { width: 210px; top: 68px; }
+      .temple-wing-left { left: -72px; }
+      .temple-wing-right { right: -72px; }
+      #templeWingLayer { opacity: calc(var(--temple-wing-opacity) * 0.65); }
+    }
+
+    #templeCenterWatermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 76px;
+    }
+
+    .temple-center-svg {
+      position: absolute;
+      width: min(48vw, 430px);
+      height: auto;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.97);
+      transition: opacity 0.9s ease, transform 1.1s ease;
+      filter: var(--temple-wing-glow);
+      will-change: transform, opacity;
+    }
+
+    .temple-center-svg.is-active {
+      opacity: var(--temple-center-opacity);
+      transform: translate3d(0, 0, 0) scale(1);
+      animation: templeCenterBreathe 16s ease-in-out infinite;
+    }
+
+    @keyframes templeCenterBreathe {
+      0%, 100% {
+        opacity: var(--temple-center-opacity);
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        opacity: calc(var(--temple-center-opacity) * 1.38);
+        transform: translate3d(0, -6px, 0) scale(1.018);
+      }
+    }
+
+    body.pause-motion .temple-center-svg.is-active {
+      animation: none !important;
+      opacity: var(--temple-center-opacity);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (max-width: 768px) {
+      #templeCenterWatermark { padding-top: 84px; }
+      .temple-center-svg { width: 260px; }
+    }
+
+    .temple-crest-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 10px;
+      max-width: 340px;
+    }
+
+    .temple-hairline {
+      flex: 1;
+      height: 1px;
+      opacity: 0.85;
+    }
+
+    .temple-hairline.left { background: linear-gradient(90deg, transparent 0%, var(--temple-hairline) 100%); }
+    .temple-hairline.right { background: linear-gradient(90deg, var(--temple-hairline) 0%, transparent 100%); }
+
+    .temple-crest-svg {
+      width: 168px;
+      height: 41px;
+      flex-shrink: 0;
+      filter: var(--temple-wing-glow);
+    }
+
+    /* === Floating Top-Right Chapter Section Navigator === */
+    #sectionNavWrap {
+      position: fixed;
+      top: 68px;
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 25;
+      pointer-events: none;
+      transition: top 0.22s ease;
+    }
+
+    #toggleBgIcon {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toggleBgBtn[aria-expanded="true"] #toggleBgIcon {
+      transform: rotate(180deg);
+    }
+
+    #noteSheetCard {
+      max-height: calc(100dvh - 72px);
+      display: flex;
+      flex-direction: column;
+    }
+    #sheetBody {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    #settingsPanel {
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+    }
+
+    #backToTopBtn {
+      z-index: 25;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
+    }
+
+    /* Explicit Middle-Side Prev / Next Chapter Navigation (Just beside Bible text box, clear of bottom-right overlays) */
+    .chapter-fab {
+      position: fixed;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 54px;
+      min-height: 76px;
+      padding: 8px 4px;
+      border-radius: 16px;
+      background-color: var(--bg-card-solid);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .chapter-fab .chapter-fab-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .chapter-fab:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.05);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    }
+    .chapter-fab:disabled {
+      opacity: 0.26;
+      cursor: not-allowed;
+      box-shadow: none;
+      border-color: var(--border-line);
+    }
+    /* Narrow screens / split panes: vertically centered at left/right edges */
+    #prevChapterBtn { left: max(8px, env(safe-area-inset-left)); right: auto; }
+    #nextChapterBtn { right: max(8px, env(safe-area-inset-right)); left: auto; }
+    /* Wide screens: tucked directly beside the 768px (max-w-3xl) Bible text box */
+    @media (min-width: 920px) {
+      #prevChapterBtn { left: calc(50% - 384px - 70px); right: auto; }
+      #nextChapterBtn { left: calc(50% + 384px + 16px); right: auto; }
+      #backToTopBtn {
+        left: calc(50% + 384px + 22px);
+        right: auto;
+        top: calc(50% + 56px);
+        bottom: auto;
+      }
+    }
+    @media (max-width: 919px) {
+      .chapter-fab {
+        width: 44px;
+        min-height: 62px;
+        border-radius: 13px;
+        opacity: 0.92;
+      }
+      .chapter-fab .chapter-fab-label {
+        font-size: 10px;
+      }
+      #backToTopBtn {
+        right: max(12px, env(safe-area-inset-right));
+        top: calc(50% + 48px);
+        bottom: auto;
+      }
+    }
+    body.note-open .chapter-fab {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    @media (min-width: 640px) {
+      #sectionNavWrap {
+        right: max(24px, env(safe-area-inset-right));
+      }
+    }
+    #sectionNavFab {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background-color: var(--bg-card-solid);
+      border: 1px solid var(--border-line);
+      color: var(--accent);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    #sectionNavFab:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    #sectionNavFab[aria-expanded="true"] {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    #sectionNavMenu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 140px);
+      overflow-y: auto;
+      border-radius: 16px;
+      background-color: var(--bg-card-solid);
+      border: 1px solid var(--border-line);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+      transform-origin: top right;
+      pointer-events: auto;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+    #sectionNavMenu.nav-menu-closed {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .section-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+    .section-nav-item:hover {
+      background-color: var(--bg-subtle);
+    }
+    .section-nav-item.active-sec {
+      background-color: var(--accent-soft, var(--bg-subtle));
+      color: var(--accent);
+      font-weight: 600;
+    }
+  
+    /* UI Polish: Crest Fade, Book Switcher Soft Mask & Global Search Modal */
+    @keyframes crestFadeIn {
+      from { opacity: 0; transform: translateY(3px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .temple-crest-svg {
+      animation: crestFadeIn 0.32s ease;
+    }
+    #bookSwitcherBar {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14px, #000 calc(100% - 14px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 14px, #000 calc(100% - 14px), transparent 100%);
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    #searchModal.hidden { display: none; }
+    #glossaryList > div, .search-result-item { content-visibility: auto; contain-intrinsic-size: auto 56px; }
+    .search-result-item {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-subtle);
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .search-result-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    mark.search-hl {
+      background-color: rgba(242, 173, 99, 0.34);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    [data-theme="dark-joy"] mark.search-hl {
+      background-color: rgba(242, 173, 99, 0.32);
+      color: #fff4df;
+    }
+
+/* GitHub Contributor Action Links */
+.contrib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+.contrib-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-line);
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.contrib-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.note-contrib-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+}
+.note-contrib-row a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.note-contrib-row a:hover {
+  color: var(--accent);
+}
+
+
+
+/* === Masoretic Scribal Layouts (Desktop & Mobile) === */
+.scribal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+}
+.scribal-badge-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.scribal-badge-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.scribal-hebrew {
+  font-family: "Frank Ruhl Libre", "SBL Hebrew", serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.85;
+  direction: rtl;
+}
+.scribal-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.scribal-toggle-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.scribal-toggle-btn:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 1. Brick-Wall / Sea-Wall Layout (出 15, 士 5) */
+.scribal-brick-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 0.9rem;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+  position: relative;
+}
+.scribal-brick-row {
+  display: grid;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+/* Desktop: True 3-column vs 2-column interlocking masonry with central sea channel */
+.scribal-brick-row.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.scribal-brick-row.is-two {
+  grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
+}
+.scribal-sea-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.scribal-sea-gap::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  min-height: 1.5rem;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  opacity: 0.28;
+}
+.scribal-brick {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg-card, var(--bg-main));
+  border: 1px solid var(--border-line);
+  line-height: 1.8;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.scribal-brick-row.is-two .scribal-brick {
+  border-left: 2.5px solid var(--accent);
+}
+
+/* Mobile (< 640px): Staggered interlocking masonry that keeps Chinese text spacious & readable */
+@media (max-width: 639px) {
+  .scribal-brick-wall {
+    padding: 0.75rem 0.6rem;
+    gap: 0.55rem;
+  }
+  .scribal-brick-row.is-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .scribal-brick-row.is-three .scribal-brick:nth-child(3) {
+    grid-column: 1 / -1;
+    margin-inline: 10%;
+    text-align: center;
+  }
+  .scribal-brick-row.is-two {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding-inline: 0.2rem;
+  }
+  .scribal-sea-gap {
+    display: none;
+  }
+  .scribal-brick-row.is-two .scribal-brick:first-child {
+    margin-right: 12%;
+  }
+  .scribal-brick-row.is-two .scribal-brick:last-child {
+    margin-left: 12%;
+    border-left: 1px solid var(--border-line);
+    border-right: 2.5px solid var(--accent);
+  }
+  .scribal-brick {
+    padding: 0.45rem 0.6rem;
+    line-height: 1.75;
+  }
+}
+
+/* 2. Two-Column Parallel Pillars (申 32, 撒下 22) */
+.scribal-two-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0.9rem;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+}
+.scribal-pillar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px dashed var(--border-line);
+}
+.scribal-pillar-row:last-child {
+  border-bottom: none;
+}
+.scribal-pillar-divider {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+}
+.scribal-pillar-divider::before {
+  content: "";
+  width: 1px;
+  background-color: var(--accent);
+  opacity: 0.25;
+}
+.scribal-pillar-cell {
+  line-height: 1.85;
+}
+/* Mobile (< 640px): Antiphonal indented couplet */
+@media (max-width: 639px) {
+  .scribal-two-cols {
+    padding: 0.75rem 0.7rem;
+  }
+  .scribal-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.45rem 0.2rem;
+  }
+  .scribal-pillar-divider {
+    display: none;
+  }
+  .scribal-pillar-cell.is-right {
+    padding-left: 1.15rem;
+    border-left: 2px solid var(--accent);
+    opacity: 0.95;
+  }
+}
+
+/* 3. Two-Column Ledger (書 12 三十一王 & 斯 9 哈曼十子 — Works identically on Desktop & Mobile!) */
+.scribal-ledger {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-line);
+}
+.scribal-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.32rem 0.25rem;
+  border-bottom: 1px dotted var(--border-line);
+  line-height: 1.75;
+}
+.scribal-ledger-row:last-child {
+  border-bottom: none;
+}
+.scribal-ledger-tag {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-line);
+  min-width: 3.2rem;
+  text-align: right;
+}
+.scribal-ledger-footer {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-line);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* === Extended Original-Bible Layouts === */
+/* 4. Inverted Nun (Numbers 10:35-36) */
+.scribal-nun-scroll {
+  border-left: 3px solid var(--accent);
+  border-right: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  position: relative;
+}
+.scribal-nun-marker {
+  font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+.scribal-nun-marker.is-top { margin-bottom: 0.5rem; }
+.scribal-nun-marker.is-bottom { margin-top: 0.5rem; justify-content: flex-end; }
+.scribal-nun-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+}
+
+/* 5. Priestly Blessing Pyramid (Numbers 6:24-26) */
+.scribal-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.15rem 1rem;
+  margin: 0.75rem 0;
+  border-top: 1px solid var(--border-line);
+  border-bottom: 1px solid var(--border-line);
+  text-align: center;
+}
+.scribal-pyramid-line {
+  line-height: 1.85;
+  padding: 0.15rem 0.75rem;
+  border-radius: 6px;
+}
+.scribal-pyramid-line.tier-1 { max-width: 24rem; font-size: 0.98em; }
+.scribal-pyramid-line.tier-2 { max-width: 30rem; font-size: 1.01em; }
+.scribal-pyramid-line.tier-3 { max-width: 36rem; font-size: 1.04em; font-weight: 600; }
+
+/* 6. Litany Antiphonal Refrain (Psalm 136) */
+.scribal-litany {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.scribal-litany-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border-line);
+  align-items: baseline;
+}
+.scribal-litany-row:last-child { border-bottom: none; }
+.scribal-litany-refrain {
+  color: var(--accent);
+  font-style: italic;
+  text-align: right;
+  font-size: 0.94em;
+}
+@media (max-width: 640px) {
+  .scribal-litany-row { grid-template-columns: 1fr; gap: 0.2rem; }
+  .scribal-litany-refrain { text-align: left; padding-left: 1.4rem; }
+}
+
+/* 7. Time Poem Antithetical Couplets (Ecclesiastes 3:1-8) */
+.scribal-time-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.scribal-time-pair {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid var(--border-line);
+  align-items: baseline;
+}
+.scribal-time-pair:last-child { border-bottom: none; }
+.scribal-time-sep { background-color: var(--border-line); height: 100%; align-self: stretch; }
+@media (max-width: 640px) {
+  .scribal-time-pair { grid-template-columns: 1fr; gap: 0.15rem; }
+  .scribal-time-sep { display: none; }
+}
+
+/* 8. Hebrew Alphabetic Acrostic Gutter (Lam 1-4, Prov 31:10-31, Ps 119) */
+.scribal-acrostic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.scribal-acrostic-row {
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.25rem 0;
+}
+.scribal-acrostic-glyph {
+  font-family: 'Frank Ruhl Libre', 'SBL Hebrew', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  padding: 0.12rem 0;
+  user-select: none;
+}
+.scribal-acrostic-glyph.is-cont {
+  opacity: 0.35;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+/* Three-column Sea / Land / Sea background palette (Parting of the Sea motif) */
+:root,
+[data-theme="joy"] {
+  --sea-col-bg: linear-gradient(135deg, rgba(196, 224, 238, 0.56), rgba(174, 211, 230, 0.42));
+  --sea-col-border: rgba(45, 112, 146, 0.26);
+  --land-col-bg: linear-gradient(135deg, rgba(238, 221, 192, 0.78), rgba(226, 204, 168, 0.62));
+  --land-col-border: rgba(158, 110, 56, 0.30);
+}
+[data-theme="dark-joy"] {
+  --sea-col-bg: linear-gradient(135deg, rgba(22, 56, 82, 0.74), rgba(16, 42, 64, 0.64));
+  --sea-col-border: rgba(98, 172, 216, 0.30);
+  --land-col-bg: linear-gradient(135deg, rgba(68, 53, 35, 0.78), rgba(52, 40, 26, 0.70));
+  --land-col-border: rgba(214, 174, 114, 0.32);
+}
+.scribal-brick-row.is-three .scribal-brick:nth-child(1),
+.scribal-brick-row.is-three .scribal-brick:nth-child(3),
+.scribal-brick-row.is-two .scribal-brick {
+  background: var(--sea-col-bg);
+  border-color: var(--sea-col-border);
+}
+.scribal-brick-row.is-two .scribal-brick {
+  border-left-color: var(--sea-col-border);
+}
+@media (max-width: 639px) {
+  .scribal-brick-row.is-two .scribal-brick:last-child {
+    border-left-color: var(--sea-col-border);
+    border-right-color: var(--sea-col-border);
+  }
+}
+.scribal-brick-row.is-three .scribal-brick:nth-child(2) {
+  background: var(--land-col-bg);
+  border-color: var(--land-col-border);
+}

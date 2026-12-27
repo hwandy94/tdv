@@ -1,0 +1,21 @@
+name: 翻譯或註釋修訂建議 (Translation / Note Fix)
+description: 回報經文翻譯、錯別字或希伯來文／希臘文註釋的修正建議
+title: "[譯文／註釋建議] "
+labels: ["translation-fix"]
+body:
+  - type: input
+    id: reference
+    attributes: { label: 書卷與章節 (Book & Chapter:Verse), placeholder: 例如：羅馬書 8:28 }
+    validations: { required: true }
+  - type: textarea
+    id: current_text
+    attributes: { label: 目前經文或註釋內容 (Current Text) }
+    validations: { required: true }
+  - type: textarea
+    id: suggested_text
+    attributes: { label: 建議修改為 (Suggested Revision) }
+    validations: { required: true }
+  - type: textarea
+    id: rationale
+    attributes: { label: 修改理由與原典依據 (Reason / Original-Language Basis) }
+    validations: { required: false }

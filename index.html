@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="joy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TDV 台灣原典直譯本（Taiwanese Direct Version）— 全書互動閱讀版（創世記～啟示錄，全本 66 卷 1,189 章）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen antialiased">
+  <div id="readingProgressBar" aria-hidden="true"></div>
+
+  <!-- Calm Ambient Background -->
+  <div id="joyBgLayer" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- Classical Temple Gold-Thread Wing Layer -->
+  <div id="templeWingLayer" aria-hidden="true">
+    <!-- Left Sweeping Classical Wing (Mirrored) -->
+    <svg class="temple-wing-svg temple-wing-left" viewBox="0 0 650 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="templeGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-1)" />
+          <stop offset="48%" stop-color="var(--temple-gold-2)" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" />
+        </linearGradient>
+        <linearGradient id="templeGoldVeil" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.11" />
+          <stop offset="60%" stop-color="var(--temple-gold-2)" stop-opacity="0.04" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="templeFeatherFill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(650, 0) scale(-1, 1)">
+        <path d="M 18 320 C 75 215, 195 105, 375 48 C 465 20, 560 16, 625 32 C 572 78, 515 128, 442 178 C 485 170, 530 168, 566 178 C 495 224, 420 264, 338 296 C 378 294, 418 298, 452 310 C 374 345, 290 368, 204 384 C 138 396, 68 388, 18 360 Z" fill="url(#templeGoldVeil)" stroke="url(#templeGoldStroke)" stroke-width="1.25" stroke-opacity="0.72" />
+        <path d="M 16 322 C 82 210, 206 98, 386 44 C 472 18, 558 16, 622 31" fill="none" stroke="url(#templeGoldStroke)" stroke-width="1.8" stroke-linecap="round" opacity="0.92" />
+        <path d="M 28 334 C 96 228, 218 122, 392 68 C 466 45, 538 40, 594 50" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 155.0 275.0 Q 234.8 252.1, 312.6 213.0 L 369.7 179.4 L 307.0 200.4 Q 226.4 233.1, 155.0 275.0 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.82" />
+        <path d="M 155.0 275.0 Q 271.3 210.8, 369.7 179.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.92" />
+        <path d="M 236.4 233.0 L 249.6 232.5 M 236.4 233.0 L 244.3 225.5" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 283.9 211.6 L 297.1 211.0 M 283.9 211.6 L 291.8 204.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 325.5 194.8 L 338.7 194.3 M 325.5 194.8 L 333.5 187.3" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 176.4 240.4 Q 260.5 221.8, 344.0 187.2 L 405.7 156.9 L 339.4 174.4 Q 253.6 202.7, 176.4 240.4 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.81" />
+        <path d="M 176.4 240.4 Q 298.6 181.7, 405.7 156.9" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.90" />
+        <path d="M 262.4 202.5 L 275.4 202.9 M 262.4 202.5 L 270.7 195.7" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 313.1 183.7 L 326.1 184.1 M 313.1 183.7 L 321.4 176.9" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 357.9 169.5 L 370.9 169.9 M 357.9 169.5 L 366.2 162.6" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 197.7 207.0 Q 285.7 193.4, 374.3 163.9 L 440.2 137.5 L 370.6 151.1 Q 280.1 174.2, 197.7 207.0 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.79" />
+        <path d="M 197.7 207.0 Q 325.0 155.0, 440.2 137.5" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.89" />
+        <path d="M 287.8 174.0 L 300.5 175.3 M 287.8 174.0 L 296.4 167.9" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 341.3 158.3 L 354.0 159.6 M 341.3 158.3 L 349.9 152.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 388.9 146.9 L 401.6 148.1 M 388.9 146.9 L 397.5 140.7" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 219.1 176.1 Q 309.9 168.0, 402.7 144.3 L 472.0 122.4 L 399.9 131.5 Q 305.8 148.8, 219.1 176.1 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.78" />
+        <path d="M 219.1 176.1 Q 350.1 131.6, 472.0 122.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.87" />
+        <path d="M 312.2 148.7 L 324.6 150.8 M 312.2 148.7 L 321.1 143.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 368.0 136.4 L 380.4 138.5 M 368.0 136.4 L 376.8 131.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 417.9 128.1 L 430.3 130.3 M 417.9 128.1 L 426.8 122.7" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 240.5 148.7 Q 332.9 146.6, 428.4 129.3 L 500.2 112.2 L 426.7 116.6 Q 330.2 127.5, 240.5 148.7 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.76" />
+        <path d="M 240.5 148.7 Q 373.4 112.7, 500.2 112.2" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.85" />
+        <path d="M 335.4 127.4 L 347.3 130.3 M 335.4 127.4 L 344.4 122.7" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 392.6 118.9 L 404.5 121.8 M 392.6 118.9 L 401.6 114.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 444.1 114.1 L 456.1 117.1 M 444.1 114.1 L 453.1 109.5" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 261.8 125.8 Q 354.4 129.9, 451.1 119.4 L 524.1 107.5 L 450.3 106.9 Q 353.0 111.0, 261.8 125.8 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.75" />
+        <path d="M 261.8 125.8 Q 394.5 98.7, 524.1 107.5" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.84" />
+        <path d="M 357.0 111.0 L 368.5 114.6 M 357.0 111.0 L 366.1 107.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 414.7 106.4 L 426.2 110.1 M 414.7 106.4 L 423.8 102.5" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 466.9 105.4 L 478.4 109.0 M 466.9 105.4 L 476.1 101.4" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 283.2 108.2 Q 374.3 118.5, 470.5 114.9 L 543.4 108.2 L 470.5 102.5 Q 374.3 99.9, 283.2 108.2 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.73" />
+        <path d="M 283.2 108.2 Q 413.3 90.2, 543.4 108.2" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.82" />
+        <path d="M 376.9 99.9 L 387.9 104.3 M 376.9 99.9 L 386.1 96.6" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 434.1 99.4 L 445.1 103.8 M 434.1 99.4 L 443.3 96.1" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 486.1 102.0 L 497.1 106.4 M 486.1 102.0 L 495.4 98.7" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 304.5 96.2 Q 392.6 112.5, 486.6 115.6 L 558.0 114.0 L 487.4 103.5 Q 393.8 94.4, 304.5 96.2 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.72" />
+        <path d="M 304.5 96.2 Q 429.8 87.2, 558.0 114.0" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.81" />
+        <path d="M 395.1 94.4 L 405.6 99.4 M 395.1 94.4 L 404.3 91.8" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 450.8 97.8 L 461.3 102.8 M 450.8 97.8 L 460.1 95.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 501.7 103.9 L 512.2 109.0 M 501.7 103.9 L 511.0 101.4" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 325.9 90.4 Q 409.4 112.1, 499.6 121.3 L 568.4 124.5 L 501.3 109.6 Q 411.9 94.5, 325.9 90.4 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.70" />
+        <path d="M 325.9 90.4 Q 444.1 89.6, 568.4 124.5" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.79" />
+        <path d="M 411.8 94.5 L 421.7 100.1 M 411.8 94.5 L 421.0 92.6" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 465.1 101.5 L 475.0 107.1 M 465.1 101.5 L 474.3 99.6" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 514.0 110.9 L 523.9 116.5 M 514.0 110.9 L 523.3 109.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 347.3 90.6 Q 425.1 117.1, 510.2 131.7 L 575.3 139.1 L 512.6 120.3 Q 428.7 100.0, 347.3 90.6 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.69" />
+        <path d="M 347.3 90.6 Q 456.7 97.3, 575.3 139.1" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.77" />
+        <path d="M 427.3 100.0 L 436.5 106.2 M 427.3 100.0 L 436.4 98.8" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 477.3 110.2 L 486.6 116.4 M 477.3 110.2 L 486.5 109.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 523.6 122.4 L 532.9 128.6 M 523.6 122.4 L 532.7 121.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 368.6 96.8 Q 439.9 127.1, 518.9 146.3 L 579.7 157.3 L 522.0 135.3 Q 444.6 110.6, 368.6 96.8 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.67" />
+        <path d="M 368.6 96.8 Q 468.1 109.7, 579.7 157.3" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.76" />
+        <path d="M 441.8 110.6 L 450.5 117.3 M 441.8 110.6 L 450.8 110.0" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 488.1 123.4 L 496.7 130.1 M 488.1 123.4 L 497.1 122.9" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 531.2 138.0 L 539.8 144.7 M 531.2 138.0 L 540.2 137.5" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 390.0 108.3 Q 454.2 141.6, 526.6 164.4 L 582.6 178.4 L 530.4 154.0 Q 460.0 125.8, 390.0 108.3 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.85" opacity="0.66" />
+        <path d="M 390.0 108.3 Q 478.8 126.4, 582.6 178.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.95" stroke-linecap="round" opacity="0.74" />
+        <path d="M 455.9 125.7 L 463.9 132.8 M 455.9 125.7 L 464.7 125.8" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 498.1 140.7 L 506.0 147.8 M 498.1 140.7 L 506.9 140.8" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 537.7 157.2 L 545.7 164.3 M 537.7 157.2 L 546.5 157.2" stroke="url(#templeGoldStroke)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 62.0 330.0 Q 136.4 326.0, 207.8 304.3 Q 133.7 310.5, 62.0 330.0 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="62.0" y1="330.0" x2="207.8" y2="304.3" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 87.6 287.0 Q 161.1 288.5, 232.8 272.3 Q 159.5 273.1, 87.6 287.0 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="87.6" y1="287.0" x2="232.8" y2="272.3" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 113.1 246.8 Q 185.3 253.5, 257.1 242.9 Q 184.9 238.3, 113.1 246.8 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="113.1" y1="246.8" x2="257.1" y2="242.9" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 138.7 211.9 Q 209.2 223.8, 280.5 218.6 Q 209.9 208.9, 138.7 211.9 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="138.7" y1="211.9" x2="280.5" y2="218.6" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 164.2 184.6 Q 232.7 201.3, 303.2 201.4 Q 234.5 186.8, 164.2 184.6 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="164.2" y1="184.6" x2="303.2" y2="201.4" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 189.8 166.4 Q 255.9 187.8, 325.2 193.0 Q 258.7 173.6, 189.8 166.4 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="189.8" y1="166.4" x2="325.2" y2="193.0" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 215.3 158.3 Q 278.8 184.0, 346.5 194.2 Q 282.5 170.4, 215.3 158.3 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="215.3" y1="158.3" x2="346.5" y2="194.2" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 240.9 160.5 Q 301.4 190.3, 367.2 205.3 Q 306.0 177.3, 240.9 160.5 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="240.9" y1="160.5" x2="367.2" y2="205.3" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 266.4 172.4 Q 323.7 206.1, 387.2 225.6 Q 329.2 193.7, 266.4 172.4 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="266.4" y1="172.4" x2="387.2" y2="225.6" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 292.0 192.8 Q 345.8 230.0, 406.8 253.8 Q 352.1 218.2, 292.0 192.8 Z" fill="url(#templeFeatherFill)" stroke="url(#templeGoldStroke)" stroke-width="0.8" opacity="0.74" />
+        <line x1="292.0" y1="192.8" x2="406.8" y2="253.8" stroke="url(#templeGoldStroke)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 42.0 300.0 Q 62.2 306.1, 69.9 286.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 70.1 257.9 Q 90.1 265.0, 98.6 245.7" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 98.2 219.5 Q 117.8 227.5, 127.3 208.6" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 126.4 187.9 Q 145.5 196.9, 155.9 178.5" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 154.5 165.9 Q 173.2 175.8, 184.4 157.8" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 182.6 155.0 Q 200.8 165.8, 212.9 148.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 210.8 155.9 Q 228.4 167.5, 241.3 150.8" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 238.9 167.9 Q 256.0 180.4, 269.7 164.3" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 267.0 189.5 Q 283.5 202.7, 297.9 187.3" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 54.0 322.0 Q 71.8 327.4, 78.5 310.0" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 86.1 274.1 Q 103.6 280.5, 111.3 263.5" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 118.3 231.6 Q 135.4 238.9, 144.0 222.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 150.4 199.2 Q 167.1 207.4, 176.6 191.4" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 182.6 180.2 Q 198.8 189.4, 209.1 173.9" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 214.7 176.4 Q 230.4 186.5, 241.6 171.6" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 246.9 187.6 Q 262.0 198.4, 273.9 184.2" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 279.0 211.5 Q 293.5 223.2, 306.2 209.6" fill="none" stroke="url(#templeGoldStroke)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+      </g>
+    </svg>
+    <!-- Right Sweeping Classical Wing -->
+    <svg class="temple-wing-svg temple-wing-right" viewBox="0 0 650 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="templeGoldStrokeR" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-1)" />
+          <stop offset="48%" stop-color="var(--temple-gold-2)" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" />
+        </linearGradient>
+        <linearGradient id="templeGoldVeilR" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.11" />
+          <stop offset="60%" stop-color="var(--temple-gold-2)" stop-opacity="0.04" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="templeFeatherFillR" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+      <g>
+        <path d="M 18 320 C 75 215, 195 105, 375 48 C 465 20, 560 16, 625 32 C 572 78, 515 128, 442 178 C 485 170, 530 168, 566 178 C 495 224, 420 264, 338 296 C 378 294, 418 298, 452 310 C 374 345, 290 368, 204 384 C 138 396, 68 388, 18 360 Z" fill="url(#templeGoldVeilR)" stroke="url(#templeGoldStrokeR)" stroke-width="1.25" stroke-opacity="0.72" />
+        <path d="M 16 322 C 82 210, 206 98, 386 44 C 472 18, 558 16, 622 31" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="1.8" stroke-linecap="round" opacity="0.92" />
+        <path d="M 28 334 C 96 228, 218 122, 392 68 C 466 45, 538 40, 594 50" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 155.0 275.0 Q 234.8 252.1, 312.6 213.0 L 369.7 179.4 L 307.0 200.4 Q 226.4 233.1, 155.0 275.0 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.82" />
+        <path d="M 155.0 275.0 Q 271.3 210.8, 369.7 179.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.92" />
+        <path d="M 236.4 233.0 L 249.6 232.5 M 236.4 233.0 L 244.3 225.5" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 283.9 211.6 L 297.1 211.0 M 283.9 211.6 L 291.8 204.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 325.5 194.8 L 338.7 194.3 M 325.5 194.8 L 333.5 187.3" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 176.4 240.4 Q 260.5 221.8, 344.0 187.2 L 405.7 156.9 L 339.4 174.4 Q 253.6 202.7, 176.4 240.4 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.81" />
+        <path d="M 176.4 240.4 Q 298.6 181.7, 405.7 156.9" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.90" />
+        <path d="M 262.4 202.5 L 275.4 202.9 M 262.4 202.5 L 270.7 195.7" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 313.1 183.7 L 326.1 184.1 M 313.1 183.7 L 321.4 176.9" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 357.9 169.5 L 370.9 169.9 M 357.9 169.5 L 366.2 162.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 197.7 207.0 Q 285.7 193.4, 374.3 163.9 L 440.2 137.5 L 370.6 151.1 Q 280.1 174.2, 197.7 207.0 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.79" />
+        <path d="M 197.7 207.0 Q 325.0 155.0, 440.2 137.5" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.89" />
+        <path d="M 287.8 174.0 L 300.5 175.3 M 287.8 174.0 L 296.4 167.9" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 341.3 158.3 L 354.0 159.6 M 341.3 158.3 L 349.9 152.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 388.9 146.9 L 401.6 148.1 M 388.9 146.9 L 397.5 140.7" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 219.1 176.1 Q 309.9 168.0, 402.7 144.3 L 472.0 122.4 L 399.9 131.5 Q 305.8 148.8, 219.1 176.1 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.78" />
+        <path d="M 219.1 176.1 Q 350.1 131.6, 472.0 122.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.87" />
+        <path d="M 312.2 148.7 L 324.6 150.8 M 312.2 148.7 L 321.1 143.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 368.0 136.4 L 380.4 138.5 M 368.0 136.4 L 376.8 131.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 417.9 128.1 L 430.3 130.3 M 417.9 128.1 L 426.8 122.7" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 240.5 148.7 Q 332.9 146.6, 428.4 129.3 L 500.2 112.2 L 426.7 116.6 Q 330.2 127.5, 240.5 148.7 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.76" />
+        <path d="M 240.5 148.7 Q 373.4 112.7, 500.2 112.2" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.85" />
+        <path d="M 335.4 127.4 L 347.3 130.3 M 335.4 127.4 L 344.4 122.7" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 392.6 118.9 L 404.5 121.8 M 392.6 118.9 L 401.6 114.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 444.1 114.1 L 456.1 117.1 M 444.1 114.1 L 453.1 109.5" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 261.8 125.8 Q 354.4 129.9, 451.1 119.4 L 524.1 107.5 L 450.3 106.9 Q 353.0 111.0, 261.8 125.8 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.75" />
+        <path d="M 261.8 125.8 Q 394.5 98.7, 524.1 107.5" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.84" />
+        <path d="M 357.0 111.0 L 368.5 114.6 M 357.0 111.0 L 366.1 107.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 414.7 106.4 L 426.2 110.1 M 414.7 106.4 L 423.8 102.5" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 466.9 105.4 L 478.4 109.0 M 466.9 105.4 L 476.1 101.4" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 283.2 108.2 Q 374.3 118.5, 470.5 114.9 L 543.4 108.2 L 470.5 102.5 Q 374.3 99.9, 283.2 108.2 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.73" />
+        <path d="M 283.2 108.2 Q 413.3 90.2, 543.4 108.2" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.82" />
+        <path d="M 376.9 99.9 L 387.9 104.3 M 376.9 99.9 L 386.1 96.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 434.1 99.4 L 445.1 103.8 M 434.1 99.4 L 443.3 96.1" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 486.1 102.0 L 497.1 106.4 M 486.1 102.0 L 495.4 98.7" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 304.5 96.2 Q 392.6 112.5, 486.6 115.6 L 558.0 114.0 L 487.4 103.5 Q 393.8 94.4, 304.5 96.2 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.72" />
+        <path d="M 304.5 96.2 Q 429.8 87.2, 558.0 114.0" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.81" />
+        <path d="M 395.1 94.4 L 405.6 99.4 M 395.1 94.4 L 404.3 91.8" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 450.8 97.8 L 461.3 102.8 M 450.8 97.8 L 460.1 95.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 501.7 103.9 L 512.2 109.0 M 501.7 103.9 L 511.0 101.4" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 325.9 90.4 Q 409.4 112.1, 499.6 121.3 L 568.4 124.5 L 501.3 109.6 Q 411.9 94.5, 325.9 90.4 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.70" />
+        <path d="M 325.9 90.4 Q 444.1 89.6, 568.4 124.5" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.79" />
+        <path d="M 411.8 94.5 L 421.7 100.1 M 411.8 94.5 L 421.0 92.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 465.1 101.5 L 475.0 107.1 M 465.1 101.5 L 474.3 99.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 514.0 110.9 L 523.9 116.5 M 514.0 110.9 L 523.3 109.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 347.3 90.6 Q 425.1 117.1, 510.2 131.7 L 575.3 139.1 L 512.6 120.3 Q 428.7 100.0, 347.3 90.6 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.69" />
+        <path d="M 347.3 90.6 Q 456.7 97.3, 575.3 139.1" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.77" />
+        <path d="M 427.3 100.0 L 436.5 106.2 M 427.3 100.0 L 436.4 98.8" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 477.3 110.2 L 486.6 116.4 M 477.3 110.2 L 486.5 109.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 523.6 122.4 L 532.9 128.6 M 523.6 122.4 L 532.7 121.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 368.6 96.8 Q 439.9 127.1, 518.9 146.3 L 579.7 157.3 L 522.0 135.3 Q 444.6 110.6, 368.6 96.8 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.67" />
+        <path d="M 368.6 96.8 Q 468.1 109.7, 579.7 157.3" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.76" />
+        <path d="M 441.8 110.6 L 450.5 117.3 M 441.8 110.6 L 450.8 110.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 488.1 123.4 L 496.7 130.1 M 488.1 123.4 L 497.1 122.9" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 531.2 138.0 L 539.8 144.7 M 531.2 138.0 L 540.2 137.5" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 390.0 108.3 Q 454.2 141.6, 526.6 164.4 L 582.6 178.4 L 530.4 154.0 Q 460.0 125.8, 390.0 108.3 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.85" opacity="0.66" />
+        <path d="M 390.0 108.3 Q 478.8 126.4, 582.6 178.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.95" stroke-linecap="round" opacity="0.74" />
+        <path d="M 455.9 125.7 L 463.9 132.8 M 455.9 125.7 L 464.7 125.8" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 498.1 140.7 L 506.0 147.8 M 498.1 140.7 L 506.9 140.8" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 537.7 157.2 L 545.7 164.3 M 537.7 157.2 L 546.5 157.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.45" opacity="0.52" />
+        <path d="M 62.0 330.0 Q 136.4 326.0, 207.8 304.3 Q 133.7 310.5, 62.0 330.0 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="62.0" y1="330.0" x2="207.8" y2="304.3" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 87.6 287.0 Q 161.1 288.5, 232.8 272.3 Q 159.5 273.1, 87.6 287.0 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="87.6" y1="287.0" x2="232.8" y2="272.3" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 113.1 246.8 Q 185.3 253.5, 257.1 242.9 Q 184.9 238.3, 113.1 246.8 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="113.1" y1="246.8" x2="257.1" y2="242.9" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 138.7 211.9 Q 209.2 223.8, 280.5 218.6 Q 209.9 208.9, 138.7 211.9 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="138.7" y1="211.9" x2="280.5" y2="218.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 164.2 184.6 Q 232.7 201.3, 303.2 201.4 Q 234.5 186.8, 164.2 184.6 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="164.2" y1="184.6" x2="303.2" y2="201.4" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 189.8 166.4 Q 255.9 187.8, 325.2 193.0 Q 258.7 173.6, 189.8 166.4 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="189.8" y1="166.4" x2="325.2" y2="193.0" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 215.3 158.3 Q 278.8 184.0, 346.5 194.2 Q 282.5 170.4, 215.3 158.3 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="215.3" y1="158.3" x2="346.5" y2="194.2" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 240.9 160.5 Q 301.4 190.3, 367.2 205.3 Q 306.0 177.3, 240.9 160.5 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="240.9" y1="160.5" x2="367.2" y2="205.3" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 266.4 172.4 Q 323.7 206.1, 387.2 225.6 Q 329.2 193.7, 266.4 172.4 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="266.4" y1="172.4" x2="387.2" y2="225.6" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 292.0 192.8 Q 345.8 230.0, 406.8 253.8 Q 352.1 218.2, 292.0 192.8 Z" fill="url(#templeFeatherFillR)" stroke="url(#templeGoldStrokeR)" stroke-width="0.8" opacity="0.74" />
+        <line x1="292.0" y1="192.8" x2="406.8" y2="253.8" stroke="url(#templeGoldStrokeR)" stroke-width="0.65" opacity="0.72" />
+        <path d="M 42.0 300.0 Q 62.2 306.1, 69.9 286.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 70.1 257.9 Q 90.1 265.0, 98.6 245.7" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 98.2 219.5 Q 117.8 227.5, 127.3 208.6" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 126.4 187.9 Q 145.5 196.9, 155.9 178.5" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 154.5 165.9 Q 173.2 175.8, 184.4 157.8" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 182.6 155.0 Q 200.8 165.8, 212.9 148.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 210.8 155.9 Q 228.4 167.5, 241.3 150.8" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 238.9 167.9 Q 256.0 180.4, 269.7 164.3" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 267.0 189.5 Q 283.5 202.7, 297.9 187.3" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.76" />
+        <path d="M 54.0 322.0 Q 71.8 327.4, 78.5 310.0" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 86.1 274.1 Q 103.6 280.5, 111.3 263.5" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 118.3 231.6 Q 135.4 238.9, 144.0 222.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 150.4 199.2 Q 167.1 207.4, 176.6 191.4" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 182.6 180.2 Q 198.8 189.4, 209.1 173.9" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 214.7 176.4 Q 230.4 186.5, 241.6 171.6" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 246.9 187.6 Q 262.0 198.4, 273.9 184.2" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+        <path d="M 279.0 211.5 Q 293.5 223.2, 306.2 209.6" fill="none" stroke="url(#templeGoldStrokeR)" stroke-width="0.9" stroke-linecap="round" opacity="0.62" />
+      </g>
+    </svg>
+  </div>
+  <!-- End Classical Temple Gold-Thread Wing Layer -->
+  <!-- Testament Ambient Watermark Layer (OT: Menorah / NT: Cross) -->
+  <div id="templeCenterWatermark" aria-hidden="true">
+    <!-- Old Testament Watermark: Monumental 7-Branched Golden Menorah -->
+    <svg id="bgWatermarkOT" class="temple-center-svg is-active" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGoldOT" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-1)" />
+          <stop offset="50%" stop-color="var(--temple-gold-2)" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" />
+        </linearGradient>
+        <radialGradient id="bgAuraOT" cx="50%" cy="30%" r="48%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.34" />
+          <stop offset="55%" stop-color="var(--temple-gold-1)" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Warm Sacred Halo behind the Seven Flames -->
+      <ellipse cx="180" cy="108" rx="132" ry="64" fill="url(#bgAuraOT)" />
+      <!-- Subtle Concentric Temple Halo Rings -->
+      <circle cx="180" cy="148" r="118" stroke="url(#bgGoldOT)" stroke-width="0.65" stroke-dasharray="3 6" opacity="0.45" />
+      <circle cx="180" cy="148" r="144" stroke="url(#bgGoldOT)" stroke-width="0.5" opacity="0.25" />
+
+      <!-- Stepped Temple Pedestal Base -->
+      <path d="M 118 318 L 242 318" stroke="url(#bgGoldOT)" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 132 304 L 228 304" stroke="url(#bgGoldOT)" stroke-width="2.0" stroke-linecap="round" />
+      <path d="M 148 290 L 212 290" stroke="url(#bgGoldOT)" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 134 318 C 148 304, 162 294, 180 288 C 198 294, 212 304, 226 318" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.3" opacity="0.85" />
+
+      <!-- Central Fluted Shaft & Knops -->
+      <path d="M 180 290 L 180 106" stroke="url(#bgGoldOT)" stroke-width="2.6" stroke-linecap="round" />
+      <ellipse cx="180" cy="252" rx="6.5" ry="4" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.4" />
+      <ellipse cx="180" cy="212" rx="6" ry="3.8" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.4" />
+      <ellipse cx="180" cy="174" rx="5.5" ry="3.5" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.4" />
+
+      <!-- Three Concentric Pairs of Sweeping Branches -->
+      <path d="M 72 108 C 72 206, 118 242, 180 242 C 242 242, 288 206, 288 108" fill="none" stroke="url(#bgGoldOT)" stroke-width="2.0" stroke-linecap="round" />
+      <path d="M 108 108 C 108 182, 138 208, 180 208 C 222 208, 252 182, 252 108" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.85" stroke-linecap="round" />
+      <path d="M 144 108 C 144 156, 158 174, 180 174 C 202 174, 216 156, 216 108" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.7" stroke-linecap="round" />
+
+      <!-- Delicate Branch Almond-Blossom Knops -->
+      <circle cx="88" cy="174" r="3" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+      <circle cx="272" cy="174" r="3" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+      <circle cx="122" cy="166" r="2.8" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+      <circle cx="238" cy="166" r="2.8" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+      <circle cx="154" cy="150" r="2.5" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+      <circle cx="206" cy="150" r="2.5" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.1" opacity="0.8" />
+
+      <!-- Seven Ornate Lamp Bowls -->
+      <path d="M 63 108 Q 72 117, 81 108 Z M 99 108 Q 108 117, 117 108 Z M 135 108 Q 144 117, 153 108 Z M 170 106 Q 180 116, 190 106 Z M 207 108 Q 216 117, 225 108 Z M 243 108 Q 252 117, 261 108 Z M 279 108 Q 288 117, 297 108 Z" fill="none" stroke="url(#bgGoldOT)" stroke-width="1.5" stroke-linejoin="round" />
+
+      <!-- Seven Luminous Oil Flames -->
+      <path d="M 72 78 C 77 88, 77 98, 72 101 C 67 98, 67 88, 72 78 Z" fill="url(#bgGoldOT)" opacity="0.88" />
+      <path d="M 108 75 C 113 86, 113 97, 108 100 C 103 97, 103 86, 108 75 Z" fill="url(#bgGoldOT)" opacity="0.92" />
+      <path d="M 144 72 C 149 84, 149 96, 144 99 C 139 96, 139 84, 144 72 Z" fill="url(#bgGoldOT)" opacity="0.96" />
+      <path d="M 180 65 C 186 79, 186 94, 180 98 C 174 94, 174 79, 180 65 Z" fill="url(#bgGoldOT)" />
+      <path d="M 216 72 C 221 84, 221 96, 216 99 C 211 96, 211 84, 216 72 Z" fill="url(#bgGoldOT)" opacity="0.96" />
+      <path d="M 252 75 C 257 86, 257 97, 252 100 C 247 97, 247 86, 252 75 Z" fill="url(#bgGoldOT)" opacity="0.92" />
+      <path d="M 288 78 C 293 88, 293 98, 288 101 C 283 98, 283 88, 288 78 Z" fill="url(#bgGoldOT)" opacity="0.88" />
+    </svg>
+
+    <!-- New Testament Watermark: Monumental Classical Gold-Thread Latin Cross -->
+    <svg id="bgWatermarkNT" class="temple-center-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgGoldNT" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--temple-gold-1)" />
+          <stop offset="50%" stop-color="var(--temple-gold-2)" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" />
+        </linearGradient>
+        <radialGradient id="bgAuraNT" cx="50%" cy="38%" r="46%">
+          <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.36" />
+          <stop offset="55%" stop-color="var(--temple-gold-1)" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Radiance Halo behind Cross Intersection -->
+      <circle cx="180" cy="136" r="112" fill="url(#bgAuraNT)" />
+      <!-- Subtle Halo Rings -->
+      <circle cx="180" cy="136" r="88" stroke="url(#bgGoldNT)" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.48" />
+      <circle cx="180" cy="136" r="126" stroke="url(#bgGoldNT)" stroke-width="0.5" opacity="0.24" />
+      <!-- Gentle Diagonal Grace Rays -->
+      <path d="M 122 78 L 238 194 M 238 78 L 122 194" stroke="url(#bgGoldNT)" stroke-width="0.85" stroke-linecap="round" opacity="0.48" />
+      <path d="M 142 54 L 218 218 M 218 54 L 142 218" stroke="url(#bgGoldNT)" stroke-width="0.55" stroke-linecap="round" opacity="0.3" />
+
+      <!-- Outer Double-Line Classical Cross Frame -->
+      <path d="M 171 42 L 189 42 L 186 128 L 266 126 L 266 146 L 186 144 L 189 322 L 171 322 L 174 144 L 94 146 L 94 126 L 174 128 Z" fill="none" stroke="url(#bgGoldNT)" stroke-width="1.8" stroke-linejoin="round" />
+      <!-- Inner Etched Gold Thread -->
+      <path d="M 180 50 L 180 314 M 102 136 L 258 136" stroke="url(#bgGoldNT)" stroke-width="1.15" stroke-linecap="round" opacity="0.88" />
+      <!-- Classical Flared Terminal Accents -->
+      <path d="M 166 42 L 194 42 M 166 322 L 194 322 M 94 121 L 94 151 M 266 121 L 266 151" stroke="url(#bgGoldNT)" stroke-width="1.35" stroke-linecap="round" opacity="0.82" />
+      <!-- Center Diamond Glint -->
+      <path d="M 180 124 L 192 136 L 180 148 L 168 136 Z" fill="var(--bg-page)" stroke="url(#bgGoldNT)" stroke-width="1.4" />
+      <path d="M 180 130 L 186 136 L 180 142 L 174 136 Z" fill="url(#bgGoldNT)" opacity="0.9" />
+    </svg>
+  </div>
+  <!-- End Testament Ambient Watermark Layer -->
+
+  <!-- Sticky Top Navigation -->
+  <header id="topHeader" class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: var(--bg-header); border-color: var(--border-line);">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <button id="tocBtn" type="button" aria-label="開啟書卷與章節目錄" class="flex items-center gap-2 px-3 py-1.5 rounded-full subtle-surface hover:opacity-85 transition text-sm font-medium shrink-0">
+        <i data-lucide="panel-left" class="w-4 h-4" style="color: var(--accent);"></i>
+        <span id="navChapterLabel">創世記 第 1 章</span>
+        <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+      </button>
+
+      <!-- Multi-Book Quick Switcher Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="bookSwitcherBar" aria-label="快速切換書卷"></div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="globalSearchBtn" type="button" aria-label="全本聖經搜尋" title="全本經文搜尋與章節直達（快捷鍵 / 或 ⌘K）" class="p-2 rounded-full subtle-surface hover:opacity-85 transition">
+          <i data-lucide="search" class="w-4 h-4" style="color: var(--accent);"></i>
+        </button>
+        <button id="bookmarkChapterBtn" type="button" aria-label="收藏本章書籤" title="收藏／取消本章書籤" class="p-2 rounded-full subtle-surface hover:opacity-85 transition">
+          <i id="bookmarkChapterIcon" data-lucide="bookmark" class="w-4 h-4" style="color: var(--text-muted);"></i>
+        </button>
+        <button id="quickThemeBtn" type="button" aria-label="切換暖陽晨光或黑色莊嚴主題" title="快速切換：暖陽晨光 ↔ 黑色莊嚴" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full subtle-surface hover:opacity-85 transition text-xs font-semibold">
+          <span id="quickThemeDot" class="theme-swatch" style="background: linear-gradient(135deg, #f0c28c, #e69d85);"></span>
+          <span id="quickThemeLabel" class="hidden md:inline">暖陽晨光</span>
+        </button>
+        <button id="settingsBtn" type="button" aria-label="閱讀設定" aria-expanded="false" aria-controls="settingsPanel" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full subtle-surface hover:opacity-85 transition text-sm font-medium">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span class="hidden sm:inline">閱讀設定</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Solid Settings Bar -->
+    <div id="settingsPanel" class="hidden solid-popover">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium" style="color: var(--text-muted);">主題</span>
+          <div class="theme-segmented" role="group" aria-label="切換閱讀主題">
+            <button type="button" data-set-theme="joy" class="theme-btn">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #f0c28c, #e69d85, #f5e6d3);"></span>
+              <span>暖陽晨光</span>
+            </button>
+            <button type="button" data-set-theme="dark-joy" class="theme-btn">
+              <span class="theme-swatch" style="background: linear-gradient(135deg, #1b1e2e 20%, #f2ad63 65%, #f095ad 100%);"></span>
+              <span>黑色莊嚴</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium" style="color: var(--text-muted);">排版</span>
+          <div class="theme-segmented" role="group" aria-label="切換經文排版">
+            <button type="button" data-set-layout="paragraph" class="layout-btn">段落</button>
+            <button type="button" data-set-layout="verse" class="layout-btn">逐節</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium" style="color: var(--text-muted);">字級</span>
+          <div class="flex items-center rounded-full overflow-hidden border" style="border-color: var(--border-line);">
+            <button type="button" data-set-size="sm" class="size-btn px-2.5 py-1 text-xs font-medium transition">小</button>
+            <button type="button" data-set-size="md" class="size-btn px-2.5 py-1 text-xs font-medium transition">中</button>
+            <button type="button" data-set-size="lg" class="size-btn px-2.5 py-1 text-xs font-medium transition">大</button>
+            <button type="button" data-set-size="xl" class="size-btn px-2.5 py-1 text-xs font-medium transition">特大</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 flex-wrap">
+          <label class="flex items-center gap-1.5 cursor-pointer select-none text-xs font-medium">
+            <input id="toggleVerses" type="checkbox" checked class="w-3.5 h-3.5 rounded" />
+            <span>節號</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none text-xs font-medium">
+            <input id="toggleNotes" type="checkbox" checked class="w-3.5 h-3.5 rounded" />
+            <span>原文註釋底線</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none text-xs font-medium">
+            <input id="toggleMotion" type="checkbox" checked class="w-3.5 h-3.5 rounded" />
+            <span>微光動效</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Floating Top-Right Chapter Section Navigator -->
+  <div id="sectionNavWrap">
+    <button id="sectionNavFab" type="button" aria-label="章節段落導覽" title="章節段落導覽" aria-expanded="false" aria-controls="sectionNavMenu">
+      <i data-lucide="list-tree" class="w-4 h-4"></i>
+    </button>
+    <div id="sectionNavMenu" class="nav-menu-closed p-2.5" role="region" aria-label="章節段落導覽清單">
+      <div class="flex items-center justify-between gap-2 px-2 pb-2 mb-1.5 border-b" style="border-color: var(--border-line);">
+        <span class="text-xs font-bold tracking-wide" style="color: var(--text-main);">章節段落導覽</span>
+        <span id="sectionNavChapterTag" class="text-[11px] font-medium truncate" style="color: var(--text-muted);"></span>
+      </div>
+      <div id="sectionNavList" class="space-y-0.5"></div>
+    </div>
+  </div>
+  <!-- End Floating Top-Right Chapter Section Navigator -->
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-28">
+
+    <!-- Hero Title Block -->
+    <div class="text-center mb-7">
+      <!-- Classical Temple Gold-Thread Crest -->
+      <div class="temple-crest-wrap" aria-hidden="true">
+        <span class="temple-hairline left"></span>
+
+        <!-- Old Testament Crest: 7-Branched Golden Menorah & Symmetrical Olive Branches (Zech 4:2-3) -->
+        <svg id="crestOT" class="temple-crest-svg" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestGoldOT" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--temple-gold-1)" />
+              <stop offset="50%" stop-color="var(--temple-gold-2)" />
+              <stop offset="100%" stop-color="var(--temple-gold-3)" />
+            </linearGradient>
+            <linearGradient id="crestVeilOT" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.04" />
+            </linearGradient>
+            <radialGradient id="menorahGlow" cx="50%" cy="32%" r="48%">
+              <stop offset="0%" stop-color="var(--temple-gold-1)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--temple-gold-2)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Subtle golden aura behind the seven lamps -->
+          <ellipse cx="90" cy="14" rx="22" ry="9" fill="url(#menorahGlow)" />
+
+          <!-- Right Olive Branch -->
+          <g transform="translate(90, 0)">
+            <path d="M 22 30 Q 45 25, 72 13" fill="none" stroke="url(#crestGoldOT)" stroke-width="1.05" stroke-linecap="round" opacity="0.9" />
+            <!-- Upper olive leaves -->
+            <path d="M 29 27 C 32 21, 38 18, 42 19 C 39 23, 34 26, 29 27 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.78" opacity="0.88" />
+            <path d="M 41 24 C 45 17, 51 14, 56 15 C 52 19, 47 22, 41 24 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.75" opacity="0.84" />
+            <path d="M 54 19 C 58 13, 64 10, 69 11 C 65 15, 60 18, 54 19 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.7" opacity="0.78" />
+            <path d="M 67 15 C 71 11, 76 10, 79 11 C 76 14, 72 15, 67 15 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.65" opacity="0.72" />
+            <!-- Lower olive leaves -->
+            <path d="M 33 27 C 38 29, 44 31, 48 29 C 44 26, 38 25, 33 27 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.75" opacity="0.82" />
+            <path d="M 46 23 C 51 25, 57 26, 61 24 C 57 21, 51 21, 46 23 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.7" opacity="0.76" />
+            <path d="M 58 18 C 63 20, 68 20, 72 18 C 68 16, 63 16, 58 18 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.65" opacity="0.7" />
+            <!-- Tiny golden olive fruits -->
+            <circle cx="38" cy="24.5" r="1.35" fill="url(#crestGoldOT)" opacity="0.88" />
+            <circle cx="51" cy="20.2" r="1.2" fill="url(#crestGoldOT)" opacity="0.8" />
+          </g>
+
+          <!-- Left Olive Branch (Mirrored) -->
+          <g transform="translate(90, 0) scale(-1, 1)">
+            <path d="M 22 30 Q 45 25, 72 13" fill="none" stroke="url(#crestGoldOT)" stroke-width="1.05" stroke-linecap="round" opacity="0.9" />
+            <path d="M 29 27 C 32 21, 38 18, 42 19 C 39 23, 34 26, 29 27 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.78" opacity="0.88" />
+            <path d="M 41 24 C 45 17, 51 14, 56 15 C 52 19, 47 22, 41 24 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.75" opacity="0.84" />
+            <path d="M 54 19 C 58 13, 64 10, 69 11 C 65 15, 60 18, 54 19 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.7" opacity="0.78" />
+            <path d="M 67 15 C 71 11, 76 10, 79 11 C 76 14, 72 15, 67 15 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.65" opacity="0.72" />
+            <path d="M 33 27 C 38 29, 44 31, 48 29 C 44 26, 38 25, 33 27 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.75" opacity="0.82" />
+            <path d="M 46 23 C 51 25, 57 26, 61 24 C 57 21, 51 21, 46 23 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.7" opacity="0.76" />
+            <path d="M 58 18 C 63 20, 68 20, 72 18 C 68 16, 63 16, 58 18 Z" fill="url(#crestVeilOT)" stroke="url(#crestGoldOT)" stroke-width="0.65" opacity="0.7" />
+            <circle cx="38" cy="24.5" r="1.35" fill="url(#crestGoldOT)" opacity="0.88" />
+            <circle cx="51" cy="20.2" r="1.2" fill="url(#crestGoldOT)" opacity="0.8" />
+          </g>
+
+          <!-- Central 7-Branched Golden Menorah -->
+          <g>
+            <!-- Stepped Base -->
+            <path d="M 81.5 38.5 L 98.5 38.5" stroke="url(#crestGoldOT)" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M 84.5 36.2 L 95.5 36.2" stroke="url(#crestGoldOT)" stroke-width="1.15" stroke-linecap="round" />
+            <path d="M 87.5 34.2 L 92.5 34.2" stroke="url(#crestGoldOT)" stroke-width="1.05" stroke-linecap="round" />
+            <!-- Central Shaft -->
+            <path d="M 90 34.2 L 90 13.5" stroke="url(#crestGoldOT)" stroke-width="1.3" stroke-linecap="round" />
+            <!-- Concentric Branches -->
+            <path d="M 76.5 13.5 C 76.5 25.5, 82.5 29.5, 90 29.5 C 97.5 29.5, 103.5 25.5, 103.5 13.5" fill="none" stroke="url(#crestGoldOT)" stroke-width="1.05" stroke-linecap="round" />
+            <path d="M 81 13.5 C 81 22.5, 85 25.5, 90 25.5 C 95 25.5, 99 22.5, 99 13.5" fill="none" stroke="url(#crestGoldOT)" stroke-width="1.0" stroke-linecap="round" />
+            <path d="M 85.5 13.5 C 85.5 19.2, 87.5 21.5, 90 21.5 C 92.5 21.5, 94.5 19.2, 94.5 13.5" fill="none" stroke="url(#crestGoldOT)" stroke-width="0.95" stroke-linecap="round" />
+            <!-- Lamp Cups -->
+            <path d="M 75.2 13.5 L 77.8 13.5 M 79.7 13.5 L 82.3 13.5 M 84.2 13.5 L 86.8 13.5 M 88.6 13.5 L 91.4 13.5 M 93.2 13.5 L 95.8 13.5 M 97.7 13.5 L 100.3 13.5 M 102.2 13.5 L 104.8 13.5" stroke="url(#crestGoldOT)" stroke-width="1.15" stroke-linecap="round" />
+            <!-- Seven Delicate Oil Flames -->
+            <path d="M 76.5 8.8 C 77.4 10.3, 77.4 11.7, 76.5 12.1 C 75.6 11.7, 75.6 10.3, 76.5 8.8 Z" fill="url(#crestGoldOT)" opacity="0.92" />
+            <path d="M 81 8.5 C 81.9 10.1, 81.9 11.6, 81 12.0 C 80.1 11.6, 80.1 10.1, 81 8.5 Z" fill="url(#crestGoldOT)" opacity="0.94" />
+            <path d="M 85.5 8.2 C 86.4 9.9, 86.4 11.5, 85.5 11.9 C 84.6 11.5, 84.6 9.9, 85.5 8.2 Z" fill="url(#crestGoldOT)" opacity="0.96" />
+            <path d="M 90 7.4 C 91.1 9.4, 91.1 11.3, 90 11.8 C 88.9 11.3, 88.9 9.4, 90 7.4 Z" fill="url(#crestGoldOT)" />
+            <path d="M 94.5 8.2 C 95.4 9.9, 95.4 11.5, 94.5 11.9 C 93.6 11.5, 93.6 9.9, 94.5 8.2 Z" fill="url(#crestGoldOT)" opacity="0.96" />
+            <path d="M 99 8.5 C 99.9 10.1, 99.9 11.6, 99 12.0 C 98.1 11.6, 98.1 10.1, 99 8.5 Z" fill="url(#crestGoldOT)" opacity="0.94" />
+            <path d="M 103.5 8.8 C 104.4 10.3, 104.4 11.7, 103.5 12.1 C 102.6 11.7, 102.6 10.3, 103.5 8.8 Z" fill="url(#crestGoldOT)" opacity="0.92" />
+          </g>
+        </svg>
+
+        <!-- New Testament Crest: Classical Gold-Thread Latin Cross & Grace Wings -->
+        <svg id="crestNT" class="temple-crest-svg" style="display: none;" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestGoldNT" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--temple-gold-1)" />
+              <stop offset="50%" stop-color="var(--temple-gold-2)" />
+              <stop offset="100%" stop-color="var(--temple-gold-3)" />
+            </linearGradient>
+            <linearGradient id="crestVeilNT" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--temple-gold-2)" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="var(--temple-gold-3)" stop-opacity="0.02" />
+            </linearGradient>
+            <radialGradient id="crossGlow" cx="50%" cy="40%" r="45%">
+              <stop offset="0%" stop-color="var(--temple-gold-1)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--temple-gold-2)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Soft radiance behind the cross intersection -->
+          <circle cx="90" cy="17.5" r="14" fill="url(#crossGlow)" />
+
+          <!-- Right Classical Wing -->
+          <g transform="translate(90, 0)">
+            <path d="M 20 22 Q 46 10, 74 8" fill="none" stroke="url(#crestGoldNT)" stroke-width="1.1" stroke-linecap="round" opacity="0.9" />
+            <path d="M 20 23 Q 44 15, 68 14" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.92" stroke-linecap="round" opacity="0.82" />
+            <path d="M 19 24 Q 40 20, 61 20" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.84" stroke-linecap="round" opacity="0.76" />
+            <path d="M 18 25 Q 36 24, 53 25" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.76" stroke-linecap="round" opacity="0.68" />
+            <path d="M 17 26 Q 30 28, 44 29" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.68" stroke-linecap="round" opacity="0.6" />
+            <path d="M 16 27 Q 24 31, 35 33" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.6" stroke-linecap="round" opacity="0.52" />
+            <path d="M 16 22 C 28 11, 49 5, 76 6 C 64 13, 52 19, 38 24" fill="url(#crestVeilNT)" stroke="url(#crestGoldNT)" stroke-width="0.82" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Left Classical Wing (Mirrored) -->
+          <g transform="translate(90, 0) scale(-1, 1)">
+            <path d="M 20 22 Q 46 10, 74 8" fill="none" stroke="url(#crestGoldNT)" stroke-width="1.1" stroke-linecap="round" opacity="0.9" />
+            <path d="M 20 23 Q 44 15, 68 14" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.92" stroke-linecap="round" opacity="0.82" />
+            <path d="M 19 24 Q 40 20, 61 20" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.84" stroke-linecap="round" opacity="0.76" />
+            <path d="M 18 25 Q 36 24, 53 25" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.76" stroke-linecap="round" opacity="0.68" />
+            <path d="M 17 26 Q 30 28, 44 29" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.68" stroke-linecap="round" opacity="0.6" />
+            <path d="M 16 27 Q 24 31, 35 33" fill="none" stroke="url(#crestGoldNT)" stroke-width="0.6" stroke-linecap="round" opacity="0.52" />
+            <path d="M 16 22 C 28 11, 49 5, 76 6 C 64 13, 52 19, 38 24" fill="url(#crestVeilNT)" stroke="url(#crestGoldNT)" stroke-width="0.82" stroke-linecap="round" opacity="0.8" />
+          </g>
+
+          <!-- Central Classical Latin Cross -->
+          <g>
+            <!-- Subtle diagonal grace rays -->
+            <path d="M 84.5 12 L 95.5 23 M 95.5 12 L 84.5 23" stroke="url(#crestGoldNT)" stroke-width="0.55" stroke-linecap="round" opacity="0.45" />
+            <!-- Vertical & Horizontal Beams -->
+            <path d="M 90 6.5 L 90 38" stroke="url(#crestGoldNT)" stroke-width="1.75" stroke-linecap="round" />
+            <path d="M 79.5 17.5 L 100.5 17.5" stroke="url(#crestGoldNT)" stroke-width="1.65" stroke-linecap="round" />
+            <!-- Classical Serif Terminals -->
+            <path d="M 88.2 6.5 L 91.8 6.5 M 87.8 38 L 92.2 38 M 79.5 15.8 L 79.5 19.2 M 100.5 15.8 L 100.5 19.2" stroke="url(#crestGoldNT)" stroke-width="1.05" stroke-linecap="round" />
+            <!-- Center Jewel Glint -->
+            <path d="M 90 15.2 L 92.3 17.5 L 90 19.8 L 87.7 17.5 Z" fill="var(--bg-card-solid)" stroke="url(#crestGoldNT)" stroke-width="0.95" />
+            <circle cx="90" cy="17.5" r="0.95" fill="url(#crestGoldNT)" />
+          </g>
+        </svg>
+
+        <span class="temple-hairline right"></span>
+      </div>
+      <!-- End Classical Temple Gold-Thread Crest -->
+      <div id="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium mb-2.5 card-surface" style="color: var(--text-muted);"></div>
+      <div id="heroHebrew" class="orig-lang-text text-3xl sm:text-4xl font-semibold tracking-wide mb-1"></div>
+      <h1 id="heroTitle" class="font-reading text-2xl sm:text-3xl font-bold tracking-tight"></h1>
+      <p id="heroSubtitle" class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);"></p>
+      <div id="chapterContribBar" class="contrib-bar" aria-label="貢獻與回報">
+        <a id="editChapterGhLink" class="contrib-link" href="#" target="_blank" rel="noopener noreferrer">✎ 在 GitHub 編輯本卷</a>
+        <a id="reportChapterGhLink" class="contrib-link" href="#" target="_blank" rel="noopener noreferrer">⚑ 回報翻譯／註釋建議</a>
+        <a id="kofiSupportLink" class="contrib-link" href="https://ko-fi.com/hwandy94" target="_blank" rel="noopener noreferrer">☕ 支持本譯本</a>
+      </div>
+    </div>
+
+    <!-- Book / Chapter Background Card -->
+    <section id="section-background" class="scroll-mt-20 card-surface rounded-2xl p-4 sm:p-5 mb-6">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg subtle-surface flex items-center justify-center shrink-0">
+            <i data-lucide="scroll-text" class="w-4 h-4" style="color: var(--accent);"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 id="bgCardTitle" class="font-semibold text-sm sm:text-base truncate">背景導讀</h2>
+            <p id="bgCardSub" class="text-xs truncate" style="color: var(--text-muted);"></p>
+          </div>
+        </div>
+        <button id="toggleBgBtn" type="button" aria-expanded="false" aria-controls="bgContent" class="text-xs font-medium px-3 py-1.5 rounded-lg subtle-surface hover:opacity-80 transition flex items-center gap-1 shrink-0">
+          <span id="toggleBgLabel">展開</span>
+          <i id="toggleBgIcon" data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div id="bgContent" class="hidden mt-4 pt-4 border-t" style="border-color: var(--border-line);">
+        <div id="bgTabBar" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="bgTabBody" class="text-sm leading-relaxed space-y-2" style="color: var(--text-main);"></div>
+      </div>
+    </section>
+
+    <!-- Solid Archival Paper Scripture Reading Area -->
+    <article id="scriptureContainer" class="scripture-paper rounded-3xl p-5 sm:p-9 font-reading reading-md space-y-7"></article>
+
+    
+
+    <!-- Glossary / All Original Language Notes -->
+    <section id="section-glossary" class="scroll-mt-20 mt-12 pt-8 border-t" style="border-color: var(--border-line);">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i data-lucide="languages" class="w-5 h-5" style="color: var(--accent);"></i>
+            <span>本章原文關鍵詞註釋總覽</span>
+          </h2>
+          <p id="glossaryCount" class="text-xs mt-1" style="color: var(--text-muted);"></p>
+        </div>
+        <div class="relative w-full sm:w-56">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-50"></i>
+          <input id="noteSearch" type="text" placeholder="搜尋原詞或解釋..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border card-surface focus:outline-none" style="border-color: var(--border-line);" />
+        </div>
+      </div>
+
+      <div id="glossaryList" class="grid grid-cols-1 gap-3.5"></div>
+    </section>
+
+    <!-- Share & Export Action Card -->
+    <section class="mt-12 card-surface rounded-2xl p-5 sm:p-6">
+      <h3 class="font-semibold text-base mb-1">分享與底稿工具</h3>
+      <p class="text-xs mb-4" style="color: var(--text-muted);">
+        可一鍵複製本章純文字貼到 LINE／社群，或下載全本 66 卷完整 Markdown 底稿。
+      </p>
+      <div class="flex flex-wrap gap-2.5">
+        <button id="copyChapterBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition hover:opacity-90 shadow-sm" style="background-color: var(--accent); color: var(--on-accent);">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>複製本章純文字</span>
+        </button>
+        <button id="downloadMdBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium subtle-surface hover:opacity-85 transition">
+          <i data-lucide="download" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span>下載全書已譯 Markdown 底稿 (.md)</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Prev / Next Chapter Circular Buttons -->
+  <button id="prevChapterBtn" type="button" class="chapter-fab" aria-label="上一章" title="上一章">
+    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    <span class="chapter-fab-label">上一章</span>
+  </button>
+  <button id="nextChapterBtn" type="button" class="chapter-fab" aria-label="下一章" title="下一章">
+    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    <span class="chapter-fab-label">下一章</span>
+  </button>
+
+  <!-- Back to Top FAB (stacked cleanly above Next Chapter circle) -->
+  <button id="backToTopBtn" type="button" aria-label="回到頁首" title="回到頁首" class="fab-hidden fixed w-[42px] h-[42px] rounded-full card-surface flex items-center justify-center hover:opacity-90 transition">
+    <i data-lucide="arrow-up" class="w-4 h-4" style="color: var(--accent);"></i>
+  </button>
+
+  <!-- 100% Solid Opaque Swipe-Down Bottom Sheet for Original-Language Annotation (No blocking scrim so you can cross-reference verses & tap other notes in 1 click!) -->
+  <div id="noteSheet" class="sheet-hidden">
+    <div id="noteSheetCard" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" class="solid-sheet max-w-2xl mx-auto rounded-3xl p-5 pt-3 pointer-events-auto">
+      <div id="sheetDragArea" class="pb-2">
+        <div class="flex justify-center pt-1 pb-2.5" title="向下滑動可關閉註釋">
+          <div class="w-11 h-1.5 rounded-full opacity-35" style="background-color: var(--text-muted);"></div>
+        </div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="sheetVerseTag" class="text-xs font-semibold px-2 py-0.5 rounded-md subtle-surface" style="color: var(--accent);"></span>
+              <span id="sheetTitle" class="font-bold text-base"></span>
+            </div>
+            <div class="flex items-baseline gap-2.5 mt-1.5 flex-wrap">
+              <span id="sheetHebrew" class="orig-lang-text text-2xl font-semibold"></span>
+              <span id="sheetTranslit" class="text-xs italic" style="color: var(--text-muted);"></span>
+            </div>
+          </div>
+          <button id="closeSheetBtn" type="button" aria-label="關閉註釋" class="p-2 rounded-full subtle-surface hover:opacity-80 transition shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <p id="sheetBody" class="text-[0.95rem] leading-relaxed mt-2 max-h-[36vh] overflow-y-auto pr-1" style="color: var(--text-main);"></p>
+      <div id="noteContribRow" class="note-contrib-row">
+        <a id="editNoteGhLink" href="#" target="_blank" rel="noopener noreferrer">✎ 在 GitHub 修訂此註釋</a>
+        <a id="reportNoteGhLink" href="#" target="_blank" rel="noopener noreferrer">⚑ 回報此註釋問題</a>
+      </div>
+
+      <div class="flex items-center justify-between mt-4 pt-3 border-t text-xs gap-2" style="border-color: var(--border-line);">
+        <span id="sheetCounter" style="color: var(--text-muted);"></span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="prevNoteBtn" type="button" class="px-2.5 py-1.5 rounded-lg subtle-surface hover:opacity-80 transition flex items-center gap-1 font-medium">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            <span>上一則</span>
+          </button>
+          <button id="nextNoteBtn" type="button" class="px-2.5 py-1.5 rounded-lg subtle-surface hover:opacity-80 transition flex items-center gap-1 font-medium">
+            <span>下一則</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Sideview Drawer: Solid Opaque Testament Tabs + Book Categories + Bookmarks -->
+  <div id="tocModal" class="drawer-closed">
+    <div id="tocBackdrop"></div>
+    <aside id="tocDrawer" role="dialog" aria-modal="true" aria-label="書卷與章節目錄" class="solid-drawer relative z-10 w-[88vw] max-w-sm h-full flex flex-col">
+      <div class="px-5 pt-5 pb-3 border-b shrink-0" style="border-color: var(--border-line);">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <h3 class="font-bold text-base">書卷與章節目錄</h3>
+            <p id="tocProgressText" class="text-xs mt-0.5" style="color: var(--text-muted);"></p>
+          </div>
+          <button id="closeTocBtn" type="button" aria-label="關閉目錄" class="p-2 rounded-full subtle-surface hover:opacity-80 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Old Testament / New Testament / Bookmarks Filter Tabs -->
+        <div class="flex items-center gap-1.5 mt-2.5" id="tocTestamentTabs">
+          <button type="button" data-testament="all" class="toc-tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition">全部 (66)</button>
+          <button type="button" data-testament="ot" class="toc-tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition">舊約 (39)</button>
+          <button type="button" data-testament="nt" class="toc-tab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold transition">新約 (27)</button>
+          <button type="button" data-testament="bookmarks" class="toc-tab-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1" title="收藏書籤">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span id="tocBookmarkCount">0</span>
+          </button>
+        </div>
+
+        <div class="relative mt-2.5">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 opacity-50"></i>
+          <input id="tocBookFilter" type="text" placeholder="快速篩選書卷（例如：詩篇、約翰）..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border bg-transparent focus:outline-none" style="border-color: var(--border-line);" />
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-4 py-3 space-y-2" id="tocBooksAccordion"></div>
+    </aside>
+  </div>
+
+  <!-- Floating Verse Action Popover (Highlight / Bookmark / Copy) -->
+  <div id="verseActionPopover" role="dialog" aria-label="經節操作選單" class="hidden fixed z-50 rounded-2xl border px-2.5 py-1.5 flex items-center gap-1.5 backdrop-blur-md">
+    <span id="versePopoverLabel" class="text-[11px] font-semibold px-1 select-none shrink-0" style="color: var(--text-muted);"></span>
+    <div class="flex items-center gap-1.5 px-1.5 py-1 rounded-xl" style="background-color: var(--bg-subtle);" aria-label="經文螢光劃線">
+      <button type="button" class="hl-dot" data-hl-color="amber" title="暖金劃線（再點一次取消）" aria-label="暖金劃線" style="background-color: #f6c453;"></button>
+      <button type="button" class="hl-dot" data-hl-color="sage" title="青橄欖劃線（再點一次取消）" aria-label="青橄欖劃線" style="background-color: #64c499;"></button>
+      <button type="button" class="hl-dot" data-hl-color="sky" title="晴空劃線（再點一次取消）" aria-label="晴空劃線" style="background-color: #60b8f0;"></button>
+    </div>
+    <button id="versePopoverBookmarkBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition hover:opacity-85 shrink-0" style="background-color: var(--bg-subtle); color: var(--text-main);">
+      <i id="versePopoverBookmarkIcon" data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+      <span id="versePopoverBookmarkText">收藏</span>
+    </button>
+    <button id="versePopoverCopyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition hover:opacity-85 shrink-0" style="background-color: var(--bg-subtle); color: var(--text-main);">
+      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+      <span>複製</span>
+    </button>
+  </div>
+
+  <!-- Global Scripture Search Modal -->
+  <div id="searchModal" role="dialog" aria-modal="true" aria-label="全本聖經搜尋" class="hidden fixed inset-0 z-[65] flex items-start justify-center pt-[8vh] px-4 pb-6" style="background-color: rgba(15, 17, 24, 0.56); backdrop-filter: blur(6px);">
+    <div class="solid-drawer w-full max-w-xl rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[82vh]" style="border-color: var(--border-line);">
+      <div class="px-4 pt-4 pb-3 border-b shrink-0" style="border-color: var(--border-line);">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="search" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+          <input id="globalSearchInput" type="text" autocomplete="off" placeholder="搜尋書卷名稱、章節或全本經文（例如：約翰、詩篇 23、約 3:16、活水）" class="flex-1 bg-transparent text-sm focus:outline-none" style="color: var(--text-main);" />
+          <button id="clearSearchBtn" type="button" aria-label="清除搜尋" class="hidden p-1 rounded-full hover:opacity-75 text-xs" style="color: var(--text-muted);">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+          <button id="closeSearchBtn" type="button" aria-label="關閉搜尋" class="px-2.5 py-1 rounded-lg subtle-surface text-xs font-medium hover:opacity-80 transition">Esc</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 mt-3 flex-wrap">
+          <div class="flex items-center gap-1.5" id="searchScopeTabs">
+            <button type="button" data-search-scope="all" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">全部 (66卷)</button>
+            <button type="button" data-search-scope="ot" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">舊約 (39)</button>
+            <button type="button" data-search-scope="nt" class="search-scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">新約 (27)</button>
+          </div>
+          <span id="searchStatusText" class="text-[11px]" style="color: var(--text-muted);">輸入章節或關鍵字即時搜尋</span>
+        </div>
+      </div>
+      <div id="searchResultsList" class="flex-1 overflow-y-auto p-3.5 space-y-2">
+        <div class="text-center py-8 text-xs space-y-2" style="color: var(--text-muted);">
+          <p class="font-medium" style="color: var(--text-main);">快速範例</p>
+          <div class="flex flex-wrap justify-center gap-1.5 pt-1">
+            <button type="button" data-quick-query="創 1:1" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">創 1:1</button>
+            <button type="button" data-quick-query="詩篇 23" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">詩篇 23</button>
+            <button type="button" data-quick-query="賽 53" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">賽 53</button>
+            <button type="button" data-quick-query="約 3:16" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">約 3:16</button>
+            <button type="button" data-quick-query="活水" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">活水</button>
+            <button type="button" data-quick-query="牧者" class="px-2.5 py-1 rounded-full subtle-surface hover:opacity-80 transition">牧者</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: var(--toast-bg); color: var(--toast-text);"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

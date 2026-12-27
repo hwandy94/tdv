@@ -1,0 +1,15 @@
+Taiwanese Direct Version (TDV) — Dual License Notice
+
+This repository is released under two separate licenses depending on the content:
+
+1. Translation Text, Backgrounds & Original-Language Notes (`data/`)
+   Licensed under Creative Commons Zero v1.0 Universal (CC0 1.0 Public Domain Dedication).
+   See `LICENSE-CC0` for the full legal text.
+   https://creativecommons.org/publicdomain/zero/1.0/
+
+2. Website Source Code, Styles, Scripts & Workflows (`index.html`, `assets/`, `scripts/`, `.github/`)
+   Licensed under the MIT License.
+   See `LICENSE-MIT` for the full legal text.
+   https://opensource.org/license/mit
+
+Unless otherwise noted, all documentation (`README.md`, `CONTRIBUTING.md`) is also dedicated to the public domain under CC0 1.0.
