@@ -737,17 +737,18 @@
     </section>
   </main>
 
-  <!-- Floating Prev / Next Chapter Circular Buttons -->
-  <button id="prevChapterBtn" type="button" class="chapter-fab" aria-label="上一章" title="上一章">
-    <i data-lucide="chevron-left" class="w-6 h-6"></i>
-    <span class="chapter-fab-label">上一章</span>
-  </button>
-  <button id="nextChapterBtn" type="button" class="chapter-fab" aria-label="下一章" title="下一章">
-    <i data-lucide="chevron-right" class="w-6 h-6"></i>
-    <span class="chapter-fab-label">下一章</span>
-  </button>
+  <!-- Centered Floating Bottom Chapter Navigation Dock -->
+  <nav id="chapterNavDock" aria-label="章節切換">
+    <button id="prevChapterBtn" type="button" class="chapter-dock-btn" aria-label="上一章" title="上一章">
+      <i data-lucide="arrow-left" class="w-[18px] h-[18px] shrink-0"></i>
+    </button>
+    <span class="chapter-dock-divider" aria-hidden="true"></span>
+    <button id="nextChapterBtn" type="button" class="chapter-dock-btn" aria-label="下一章" title="下一章">
+      <i data-lucide="arrow-right" class="w-[18px] h-[18px] shrink-0"></i>
+    </button>
+  </nav>
 
-  <!-- Back to Top FAB (stacked cleanly above Next Chapter circle) -->
+  <!-- Back to Top FAB -->
   <button id="backToTopBtn" type="button" aria-label="回到頁首" title="回到頁首" class="fab-hidden fixed w-[42px] h-[42px] rounded-full card-surface flex items-center justify-center hover:opacity-90 transition">
     <i data-lucide="arrow-up" class="w-4 h-4" style="color: var(--accent);"></i>
   </button>

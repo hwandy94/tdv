@@ -561,6 +561,7 @@
     function closeVersePopover() {
       const pop = document.getElementById('verseActionPopover');
       if (pop) pop.classList.add('hidden');
+      document.body.classList.remove('verse-popover-open');
       document.querySelectorAll('.verse-span.verse-popover-active').forEach(el => el.classList.remove('verse-popover-active'));
       activePopoverVerse = null;
     }
@@ -589,6 +590,7 @@
       if (bmIcon) bmIcon.style.fill = bookmarked ? 'currentColor' : 'none';
 
       pop.classList.remove('hidden');
+      document.body.classList.add('verse-popover-open');
       if (window.innerWidth < 640) {
         pop.classList.add('mobile-docked');
         pop.style.left = '';
