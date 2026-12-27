@@ -1027,6 +1027,12 @@
   color: var(--text-muted);
   line-height: 1.45;
 }
+.scribal-header-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 .scribal-toggle-btn {
   padding: 0.3rem 0.65rem;
   border-radius: 9999px;
@@ -1039,9 +1045,58 @@
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.scribal-toggle-btn:hover {
+.scribal-toggle-btn:hover,
+.scribal-toggle-btn.is-active {
   background-color: var(--accent);
   color: var(--on-accent);
+}
+/* Full-width ancient scroll toggle is mobile/compact-viewport only (desktop already shows full multi-column) */
+@media (min-width: 640px) {
+  .scribal-scroll-btn:not([data-scribal-type="brick-wall"]) {
+    display: none;
+  }
+}
+@media (min-width: 720px) {
+  .scribal-scroll-btn,
+  .scribal-scroll-hint {
+    display: none;
+  }
+}
+
+/* Mobile Horizontal Full-Scroll Ancient Parchment Viewport */
+.scribal-scroll-wrap {
+  position: relative;
+}
+.scribal-scroll-hint {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  padding: 0.3rem 0.65rem;
+  margin-bottom: 0.45rem;
+  border-radius: 9999px;
+  background-color: var(--accent-soft);
+}
+.scribal-scroll-viewport {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.35rem;
+  border-radius: 0.9rem;
+}
+.scribal-brick-wall.is-full-scroll {
+  min-width: 600px;
+}
+.scribal-two-cols.is-full-scroll {
+  min-width: 540px;
+}
+.scribal-litany.is-full-scroll {
+  min-width: 520px;
+}
+@media (max-width: 639px) {
+  .scribal-scroll-wrap {
+    margin-inline: -0.65rem;
+  }
 }
 
 /* 1. Brick-Wall / Sea-Wall Layout (出 15, 士 5) */
@@ -1060,12 +1115,15 @@
   gap: 0.65rem;
   align-items: stretch;
 }
-/* Desktop: True 3-column vs 2-column interlocking masonry with central sea channel */
+/* Desktop & Full-Scroll: True 3-column vs 2-column interlocking masonry with central sea channel */
 .scribal-brick-row.is-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .scribal-brick-row.is-two {
-  grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 2.4rem minmax(0, 1fr);
+}
+.scribal-brick-row.is-single {
+  grid-template-columns: 1fr;
 }
 .scribal-sea-gap {
   display: flex;
@@ -1078,12 +1136,12 @@
   width: 2px;
   height: 100%;
   min-height: 1.5rem;
-  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-  opacity: 0.28;
+  background: linear-gradient(to bottom, transparent, var(--sea-col-accent), transparent);
+  opacity: 0.45;
 }
 .scribal-brick {
   padding: 0.55rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 0.55rem;
   background-color: var(--bg-card, var(--bg-main));
   border: 1px solid var(--border-line);
   line-height: 1.8;
@@ -1091,43 +1149,101 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 .scribal-brick-row.is-two .scribal-brick {
-  border-left: 2.5px solid var(--accent);
+  border-left: 2.5px solid var(--sea-col-accent);
+}
+.scribal-brick-row.is-two .scribal-brick:last-child {
+  border-left-width: 1px;
+  border-right: 2.5px solid var(--sea-col-accent);
 }
 
-/* Mobile (< 640px): Staggered interlocking masonry that keeps Chinese text spacious & readable */
-@media (max-width: 639px) {
+/* Tablet / Compact Desktop (720px–860px): Slightly tighter 3-col padding & font so columns breathe */
+@media (min-width: 720px) and (max-width: 860px) {
   .scribal-brick-wall {
-    padding: 0.75rem 0.6rem;
-    gap: 0.55rem;
-  }
-  .scribal-brick-row.is-three {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
-  }
-  .scribal-brick-row.is-three .scribal-brick:nth-child(3) {
-    grid-column: 1 / -1;
-    margin-inline: 10%;
-    text-align: center;
-  }
-  .scribal-brick-row.is-two {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    padding-inline: 0.2rem;
-  }
-  .scribal-sea-gap {
-    display: none;
-  }
-  .scribal-brick-row.is-two .scribal-brick:first-child {
-    margin-right: 12%;
-  }
-  .scribal-brick-row.is-two .scribal-brick:last-child {
-    margin-left: 12%;
-    border-left: 1px solid var(--border-line);
-    border-right: 2.5px solid var(--accent);
+    padding: 0.85rem 0.7rem;
+    font-size: 0.94em;
   }
   .scribal-brick {
-    padding: 0.45rem 0.6rem;
+    padding: 0.5rem 0.6rem;
     line-height: 1.75;
+  }
+  .scribal-brick-row.is-two {
+    grid-template-columns: minmax(0, 1fr) 1.6rem minmax(0, 1fr);
+  }
+}
+
+/* Mobile & Small Tablet (< 720px): Parted-Sea Rhythm (3-band Sea/Land/Sea + True 2-column Twin Sea Walls) */
+@media (max-width: 719px) {
+  .scribal-brick-wall:not(.is-full-scroll) {
+    padding: 0.75rem 0.55rem;
+    gap: 0.55rem;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick {
+    font-size: 0.94em;
+    padding: 0.45rem 0.65rem;
+    line-height: 1.72;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(1) {
+    margin-right: 8%;
+    border-left: 3px solid var(--sea-col-accent);
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(2) {
+    margin-inline: 4%;
+    border-left: 2.5px solid var(--land-col-accent);
+    border-right: 2.5px solid var(--land-col-accent);
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(3) {
+    margin-left: 8%;
+    border-right: 3px solid var(--sea-col-accent);
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two {
+    grid-template-columns: minmax(0, 1fr) 0.85rem minmax(0, 1fr);
+    gap: 0;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two .scribal-brick {
+    font-size: 0.88em;
+    padding: 0.45rem 0.55rem;
+    line-height: 1.72;
+  }
+}
+@media (max-width: 639px) {
+  .scribal-brick-wall:not(.is-full-scroll) {
+    margin-inline: -0.65rem;
+    border-radius: 0.85rem;
+  }
+}
+/* Ultra-narrow screens or XL font on narrow phones: gracefully stack 2-wall rows into staggered Sea walls */
+@media (max-width: 359px) {
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-sea-gap {
+    display: none;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two .scribal-brick:first-child {
+    margin-right: 8%;
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two .scribal-brick:last-child {
+    margin-left: 8%;
+  }
+}
+@media (max-width: 479px) {
+  [data-size="xl"] .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  [data-size="xl"] .scribal-brick-wall:not(.is-full-scroll) .scribal-sea-gap {
+    display: none;
+  }
+  [data-size="xl"] .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two .scribal-brick:first-child {
+    margin-right: 8%;
+  }
+  [data-size="xl"] .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-two .scribal-brick:last-child {
+    margin-left: 8%;
   }
 }
 
@@ -1148,6 +1264,9 @@
   padding: 0.35rem 0.4rem;
   border-bottom: 1px dashed var(--border-line);
 }
+.scribal-pillar-row.is-single {
+  grid-template-columns: 1fr;
+}
 .scribal-pillar-row:last-child {
   border-bottom: none;
 }
@@ -1160,32 +1279,65 @@
   content: "";
   width: 1px;
   background-color: var(--accent);
-  opacity: 0.25;
+  opacity: 0.28;
 }
 .scribal-pillar-cell {
   line-height: 1.85;
 }
-/* Mobile (< 640px): Antiphonal indented couplet */
+/* Mobile (360px–639px): Preserve true 2-column twin witness pillars with balanced mobile typography */
 @media (max-width: 639px) {
-  .scribal-two-cols {
-    padding: 0.75rem 0.7rem;
+  .scribal-two-cols:not(.is-full-scroll) {
+    margin-inline: -0.65rem;
+    padding: 0.65rem 0.45rem;
+    border-radius: 0.85rem;
+    gap: 0.3rem;
   }
-  .scribal-pillar-row {
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-row {
+    grid-template-columns: minmax(0, 1fr) 0.9rem minmax(0, 1fr);
+    padding: 0.4rem 0.2rem;
+  }
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-cell {
+    font-size: 0.86em;
+    line-height: 1.74;
+  }
+}
+/* Ultra-narrow screens or XL large-print on narrow phones: spacious antiphonal indented couplet */
+@media (max-width: 359px) {
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-row {
     grid-template-columns: 1fr;
     gap: 0.25rem;
-    padding: 0.45rem 0.2rem;
+    padding: 0.45rem 0.25rem;
   }
-  .scribal-pillar-divider {
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-divider {
     display: none;
   }
-  .scribal-pillar-cell.is-right {
-    padding-left: 1.15rem;
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-cell {
+    font-size: 0.95em;
+  }
+  .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-cell.is-right {
+    padding-left: 1rem;
     border-left: 2px solid var(--accent);
-    opacity: 0.95;
+  }
+}
+@media (max-width: 479px) {
+  [data-size="xl"] .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.45rem 0.25rem;
+  }
+  [data-size="xl"] .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-divider {
+    display: none;
+  }
+  [data-size="xl"] .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-cell {
+    font-size: 0.95em;
+  }
+  [data-size="xl"] .scribal-two-cols:not(.is-full-scroll) .scribal-pillar-cell.is-right {
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
   }
 }
 
-/* 3. Two-Column Ledger (書 12 三十一王 & 斯 9 哈曼十子 — Works identically on Desktop & Mobile!) */
+/* 3. Two-Column Ledger (書 12 三十一王 & 斯 9 哈曼十子 — Crisp 2 columns on Desktop & Mobile) */
 .scribal-ledger {
   margin: 0.85rem 0;
   padding: 0.85rem 1rem;
@@ -1221,6 +1373,22 @@
   font-size: 0.75rem;
   color: var(--text-muted);
   text-align: right;
+}
+@media (max-width: 639px) {
+  .scribal-ledger {
+    margin-inline: -0.65rem;
+    padding: 0.65rem 0.7rem;
+    border-radius: 0.85rem;
+  }
+  .scribal-ledger-row {
+    gap: 0.5rem;
+    font-size: 0.92em;
+  }
+  .scribal-ledger-tag {
+    font-size: 0.88em;
+    padding-left: 0.55rem;
+    min-width: 2.6rem;
+  }
 }
 
 /* === Extended Original-Bible Layouts === */
@@ -1298,12 +1466,26 @@
   text-align: right;
   font-size: 0.94em;
 }
-@media (max-width: 640px) {
-  .scribal-litany-row { grid-template-columns: 1fr; gap: 0.2rem; }
-  .scribal-litany-refrain { text-align: left; padding-left: 1.4rem; }
+@media (max-width: 639px) {
+  .scribal-litany:not(.is-full-scroll) {
+    margin-inline: -0.65rem;
+    border-radius: 0.85rem;
+  }
+  .scribal-litany:not(.is-full-scroll) .scribal-litany-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.55rem 0.7rem;
+  }
+  .scribal-litany:not(.is-full-scroll) .scribal-litany-refrain {
+    text-align: left;
+    margin-left: 0.4rem;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--accent);
+    font-size: 0.9em;
+  }
 }
 
-/* 7. Time Poem Antithetical Couplets (Ecclesiastes 3:1-8) */
+/* 7. Time Poem Antithetical Couplets (Ecclesiastes 3:2-8 — True 2-Column Mirror on Desktop & Mobile) */
 .scribal-time-grid {
   display: flex;
   flex-direction: column;
@@ -1313,7 +1495,7 @@
 }
 .scribal-time-pair {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   gap: 0.65rem;
   padding: 0.45rem 0.85rem;
   border-bottom: 1px solid var(--border-line);
@@ -1321,9 +1503,39 @@
 }
 .scribal-time-pair:last-child { border-bottom: none; }
 .scribal-time-sep { background-color: var(--border-line); height: 100%; align-self: stretch; }
-@media (max-width: 640px) {
-  .scribal-time-pair { grid-template-columns: 1fr; gap: 0.15rem; }
+@media (max-width: 639px) {
+  .scribal-time-grid {
+    margin-inline: -0.65rem;
+    border-radius: 0.85rem;
+  }
+  .scribal-time-pair {
+    gap: 0.5rem;
+    padding: 0.5rem 0.55rem;
+    font-size: 0.88em;
+    line-height: 1.72;
+  }
+}
+@media (max-width: 349px) {
+  .scribal-time-pair {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
   .scribal-time-sep { display: none; }
+  .scribal-time-pair > div:last-child {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+  }
+}
+@media (max-width: 419px) {
+  [data-size="xl"] .scribal-time-pair {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  [data-size="xl"] .scribal-time-sep { display: none; }
+  [data-size="xl"] .scribal-time-pair > div:last-child {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+  }
 }
 
 /* 8. Hebrew Alphabetic Acrostic Gutter (Lam 1-4, Prov 31:10-31, Ps 119) */
@@ -1362,31 +1574,45 @@
 [data-theme="joy"] {
   --sea-col-bg: linear-gradient(135deg, rgba(196, 224, 238, 0.56), rgba(174, 211, 230, 0.42));
   --sea-col-border: rgba(45, 112, 146, 0.26);
+  --sea-col-accent: rgba(45, 112, 146, 0.68);
   --land-col-bg: linear-gradient(135deg, rgba(238, 221, 192, 0.78), rgba(226, 204, 168, 0.62));
   --land-col-border: rgba(158, 110, 56, 0.30);
+  --land-col-accent: rgba(158, 110, 56, 0.65);
 }
 [data-theme="dark-joy"] {
   --sea-col-bg: linear-gradient(135deg, rgba(22, 56, 82, 0.74), rgba(16, 42, 64, 0.64));
   --sea-col-border: rgba(98, 172, 216, 0.30);
+  --sea-col-accent: rgba(110, 184, 228, 0.65);
   --land-col-bg: linear-gradient(135deg, rgba(68, 53, 35, 0.78), rgba(52, 40, 26, 0.70));
   --land-col-border: rgba(214, 174, 114, 0.32);
+  --land-col-accent: rgba(214, 174, 114, 0.65);
 }
 .scribal-brick-row.is-three .scribal-brick:nth-child(1),
 .scribal-brick-row.is-three .scribal-brick:nth-child(3),
-.scribal-brick-row.is-two .scribal-brick {
+.scribal-brick-row.is-two .scribal-brick,
+.scribal-brick-row.is-single .scribal-brick {
   background: var(--sea-col-bg);
   border-color: var(--sea-col-border);
 }
-.scribal-brick-row.is-two .scribal-brick {
-  border-left-color: var(--sea-col-border);
+.scribal-brick-row.is-two .scribal-brick:first-child {
+  border-left-color: var(--sea-col-accent);
 }
-@media (max-width: 639px) {
-  .scribal-brick-row.is-two .scribal-brick:last-child {
-    border-left-color: var(--sea-col-border);
-    border-right-color: var(--sea-col-border);
-  }
+.scribal-brick-row.is-two .scribal-brick:last-child {
+  border-right-color: var(--sea-col-accent);
 }
 .scribal-brick-row.is-three .scribal-brick:nth-child(2) {
   background: var(--land-col-bg);
   border-color: var(--land-col-border);
+}
+@media (max-width: 719px) {
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(1) {
+    border-left-color: var(--sea-col-accent);
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(2) {
+    border-left-color: var(--land-col-accent);
+    border-right-color: var(--land-col-accent);
+  }
+  .scribal-brick-wall:not(.is-full-scroll) .scribal-brick-row.is-three .scribal-brick:nth-child(3) {
+    border-right-color: var(--sea-col-accent);
+  }
 }

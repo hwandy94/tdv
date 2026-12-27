@@ -918,6 +918,8 @@
 
     // === Masoretic Scribal Layout Renderer (Desktop & Mobile) ===
     const scribalPlainOverride = new Set();
+    const scribalScrollOverride = new Set();
+    const SCRIBAL_SCROLLABLE_TYPES = new Set(['brick-wall', 'two-columns', 'litany-refrain']);
 
     function splitVerseHtmlSafe(html, targetParts) {
       // Tokenize HTML tags vs plain text so we NEVER split inside <span class="note-trigger">...</span>
@@ -938,42 +940,61 @@
         }
       }
 
-      // Build candidate break points after Chinese punctuation outside any open <span>
-      let depth = 0;
-      const chunks = [];
-      let cur = '';
-      for (const tk of tokens) {
-        if (tk.type === 'tag') {
-          if (/^<span\b/i.test(tk.val)) depth++;
-          else if (/^<\/span>/i.test(tk.val)) depth = Math.max(0, depth - 1);
-          cur += tk.val;
-        } else if (depth > 0) {
-          cur += tk.val;
-        } else {
-          let buf = '';
-          for (let k = 0; k < tk.val.length; k++) {
-            const ch = tk.val[k];
-            buf += ch;
-            if ('；！？。，：'.includes(ch)) {
-              // Include trailing closing quote if immediately following
-              if (k + 1 < tk.val.length && '」』”）'.includes(tk.val[k + 1])) {
-                buf += tk.val[++k];
+      function collectChunks(punctChars, allowEmDash) {
+        let depth = 0;
+        const chunks = [];
+        let cur = '';
+        for (const tk of tokens) {
+          if (tk.type === 'tag') {
+            if (/^<span\b/i.test(tk.val)) depth++;
+            else if (/^<\/span>/i.test(tk.val)) depth = Math.max(0, depth - 1);
+            cur += tk.val;
+          } else if (depth > 0) {
+            cur += tk.val;
+          } else {
+            let buf = '';
+            for (let k = 0; k < tk.val.length; k++) {
+              const ch = tk.val[k];
+              if (allowEmDash && ch === '—' && tk.val[k + 1] === '—') {
+                buf += '——';
+                k++;
+                cur += buf;
+                buf = '';
+                if (cur.replace(/<[^>]+>/g, '').trim().length >= 3) {
+                  chunks.push(cur.trim());
+                  cur = '';
+                }
+                continue;
               }
-              cur += buf;
-              buf = '';
-              if (cur.replace(/<[^>]+>/g, '').trim().length >= 3) {
-                chunks.push(cur.trim());
-                cur = '';
+              buf += ch;
+              if (punctChars.includes(ch)) {
+                // Include trailing closing quote if immediately following
+                if (k + 1 < tk.val.length && '」』”）'.includes(tk.val[k + 1])) {
+                  buf += tk.val[++k];
+                }
+                cur += buf;
+                buf = '';
+                if (cur.replace(/<[^>]+>/g, '').trim().length >= 3) {
+                  chunks.push(cur.trim());
+                  cur = '';
+                }
               }
             }
+            cur += buf;
           }
-          cur += buf;
         }
+        if (cur.replace(/<[^>]+>/g, '').trim()) {
+          chunks.push(cur.trim());
+        } else if (cur && chunks.length) {
+          chunks[chunks.length - 1] += cur;
+        }
+        return chunks;
       }
-      if (cur.replace(/<[^>]+>/g, '').trim()) {
-        chunks.push(cur.trim());
-      } else if (cur && chunks.length) {
-        chunks[chunks.length - 1] += cur;
+
+      // Primary break points on main Chinese clause punctuation; fallback to em-dash / enumeration comma if needed
+      let chunks = collectChunks('；！？。，：', false);
+      if (chunks.length < 2) {
+        chunks = collectChunks('；！？。，：、', true);
       }
 
       if (chunks.length <= 1) return [html];
@@ -1012,7 +1033,11 @@
       return `<span id="verse-${v.num}" class="verse-span${bmCls}${hlCls}"><sup class="verse-num" tabindex="0" role="button" data-copy-verse="${v.num}" title="點擊收藏第 ${v.num} 節或複製經文">${v.num}</sup>${inner}</span>`;
     }
 
-    function renderScribalHeader(sec, meta, isPlain) {
+    function renderScribalHeader(sec, meta, isPlain, isFullScroll) {
+      const canFullScroll = !isPlain && SCRIBAL_SCROLLABLE_TYPES.has(meta.type);
+      const scrollBtnHtml = canFullScroll
+        ? `<button type="button" class="scribal-toggle-btn scribal-scroll-btn${isFullScroll ? ' is-active' : ''}" data-scribal-type="${meta.type}" data-toggle-scribal-scroll="${sec.id}">${isFullScroll ? '手機適配' : '古卷全幅'}</button>`
+        : '';
       return `
         <div class="scribal-header">
           <div class="scribal-badge-group">
@@ -1022,15 +1047,29 @@
             </div>
             <div class="scribal-desc">${meta.desc}</div>
           </div>
-          <button type="button" class="scribal-toggle-btn" data-toggle-scribal="${sec.id}">
-            ${isPlain ? '切換為古卷版面' : '切換為一般排版'}
-          </button>
+          <div class="scribal-header-actions">
+            ${scrollBtnHtml}
+            <button type="button" class="scribal-toggle-btn" data-toggle-scribal="${sec.id}">
+              ${isPlain ? '切換為古卷版面' : '切換為一般排版'}
+            </button>
+          </div>
         </div>
       `;
     }
 
-    function renderScribalBody(sec, meta) {
+    function wrapScribalFullScroll(innerHtml, isFullScroll, label) {
+      if (!isFullScroll) return innerHtml;
+      return `
+        <div class="scribal-scroll-wrap">
+          <div class="scribal-scroll-hint" aria-hidden="true">↔ 左右滑動檢視原典${label}全幅版面</div>
+          <div class="scribal-scroll-viewport">${innerHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderScribalBody(sec, meta, isFullScroll = false) {
       const type = meta.type;
+      const scrollCls = isFullScroll ? ' is-full-scroll' : '';
       if (type === 'brick-wall') {
         const rowsHtml = sec.verses.map((v, idx) => {
           const isThree = idx % 2 === 0;
@@ -1041,21 +1080,17 @@
           const hlCls = hlColor ? ` hl-${hlColor}` : '';
           const sup = `<sup class="verse-num" tabindex="0" role="button" data-copy-verse="${v.num}" title="點擊收藏第 ${v.num} 節或複製經文">${v.num}</sup>`;
 
-          if (isThree) {
-            const p0 = parts[0] || '';
-            const p1 = parts[1] || '';
-            const p2 = parts[2] || '';
-            if (p2) {
-              return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-three${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div><div class="scribal-brick">${p1}</div><div class="scribal-brick">${p2}</div></div>`;
-            }
-            return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-two${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div><div class="scribal-sea-gap" aria-hidden="true"></div><div class="scribal-brick">${p1 || '—'}</div></div>`;
-          } else {
-            const p0 = parts[0] || '';
-            const p1 = parts.slice(1).join('') || '';
-            return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-two${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div><div class="scribal-sea-gap" aria-hidden="true"></div><div class="scribal-brick">${p1}</div></div>`;
+          if (isThree && parts[2]) {
+            return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-three${bmCls}${hlCls}"><div class="scribal-brick">${sup}${parts[0]}</div><div class="scribal-brick">${parts[1]}</div><div class="scribal-brick">${parts[2]}</div></div>`;
           }
+          const p0 = parts[0] || '';
+          const p1 = parts.slice(1).join('');
+          if (!p1) {
+            return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-single${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div></div>`;
+          }
+          return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-two${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div><div class="scribal-sea-gap" aria-hidden="true"></div><div class="scribal-brick">${p1}</div></div>`;
         }).join('');
-        return `<div class="scribal-brick-wall font-reading">${rowsHtml}</div>`;
+        return wrapScribalFullScroll(`<div class="scribal-brick-wall font-reading${scrollCls}">${rowsHtml}</div>`, isFullScroll, '三欄磚砌');
       }
 
       if (type === 'two-columns') {
@@ -1066,9 +1101,13 @@
           const hlColor = state.highlights && state.highlights[`${state.chapterIdx}:${v.num}`];
           const hlCls = hlColor ? ` hl-${hlColor}` : '';
           const sup = `<sup class="verse-num" tabindex="0" role="button" data-copy-verse="${v.num}" title="點擊收藏第 ${v.num} 節或複製經文">${v.num}</sup>`;
-          return `<div id="verse-${v.num}" class="verse-span scribal-pillar-row${bmCls}${hlCls}"><div class="scribal-pillar-cell is-left">${sup}${parts[0] || ''}</div><div class="scribal-pillar-divider" aria-hidden="true"></div><div class="scribal-pillar-cell is-right">${parts.slice(1).join('') || ''}</div></div>`;
+          const rightPart = parts.slice(1).join('');
+          if (!rightPart) {
+            return `<div id="verse-${v.num}" class="verse-span scribal-pillar-row is-single${bmCls}${hlCls}"><div class="scribal-pillar-cell is-left">${sup}${parts[0] || ''}</div></div>`;
+          }
+          return `<div id="verse-${v.num}" class="verse-span scribal-pillar-row${bmCls}${hlCls}"><div class="scribal-pillar-cell is-left">${sup}${parts[0] || ''}</div><div class="scribal-pillar-divider" aria-hidden="true"></div><div class="scribal-pillar-cell is-right">${rightPart}</div></div>`;
         }).join('');
-        return `<div class="scribal-two-cols font-reading">${rowsHtml}</div>`;
+        return wrapScribalFullScroll(`<div class="scribal-two-cols font-reading${scrollCls}">${rowsHtml}</div>`, isFullScroll, '雙柱對仗');
       }
 
       if (type === 'king-list' || type === 'haman-sons') {
@@ -1165,7 +1204,7 @@
           const refPart = splitIdx !== -1 ? rawInner.slice(splitIdx + 2) : '';
           return `<div id="verse-${v.num}" class="verse-span scribal-litany-row${bmCls}${hlCls}"><div>${sup}${callPart}</div><div class="scribal-litany-refrain">${refPart}</div></div>`;
         }).join('');
-        return `<div class="scribal-litany font-reading">${rows}</div>`;
+        return wrapScribalFullScroll(`<div class="scribal-litany font-reading${scrollCls}">${rows}</div>`, isFullScroll, '雙欄對唱');
       }
 
       if (type === 'time-poem') {
@@ -1296,10 +1335,11 @@
       container.innerHTML = ch.sections.map(sec => {
         const meta = sec.scribalLayout;
         const isPlain = !meta || scribalPlainOverride.has(sec.id);
+        const isFullScroll = !isPlain && scribalScrollOverride.has(sec.id);
         const bodyHtml = isPlain
           ? `<p class="verse-list text-left">${sec.verses.map(v => renderVerseSpan(v)).join(' ')}</p>`
-          : renderScribalBody(sec, meta);
-        const headerHtml = meta ? renderScribalHeader(sec, meta, isPlain) : '';
+          : renderScribalBody(sec, meta, isFullScroll);
+        const headerHtml = meta ? renderScribalHeader(sec, meta, isPlain, isFullScroll) : '';
         return `
           <section id="${sec.id}" class="scroll-mt-20">
             <div class="font-sans text-xs font-semibold tracking-wider uppercase mb-3 flex items-center gap-2" style="color: var(--accent);">
@@ -1314,8 +1354,20 @@
       container.querySelectorAll('[data-toggle-scribal]').forEach(btn => {
         btn.addEventListener('click', () => {
           const sid = btn.dataset.toggleScribal;
-          if (scribalPlainOverride.has(sid)) scribalPlainOverride.delete(sid);
-          else scribalPlainOverride.add(sid);
+          if (scribalPlainOverride.has(sid)) {
+            scribalPlainOverride.delete(sid);
+          } else {
+            scribalPlainOverride.add(sid);
+            scribalScrollOverride.delete(sid);
+          }
+          renderChapter(false, { historyMode: 'none' });
+        });
+      });
+      container.querySelectorAll('[data-toggle-scribal-scroll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sid = btn.dataset.toggleScribalScroll;
+          if (scribalScrollOverride.has(sid)) scribalScrollOverride.delete(sid);
+          else scribalScrollOverride.add(sid);
           renderChapter(false, { historyMode: 'none' });
         });
       });
