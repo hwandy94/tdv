@@ -138,4 +138,3 @@ If you find **TDV (Taiwanese Direct Version)** helpful for your Bible study or m
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20TDV-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/hwandy94)
 
-- Ko-fi: https://ko-fi.com/hwandy94
