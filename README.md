@@ -1,23 +1,23 @@
 # TDV — Taiwanese Direct Version（台灣原典直譯本）
 
-**English** | [繁體中文](#繁體中文說明)
+**English** | [繁體中文](#%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%E8%AA%AA%E6%98%8E)
 
 **TDV (Taiwanese Direct Version)** is an open-source, 66-book (1,189-chapter) Traditional Chinese Bible translated directly from Ancient Hebrew, Aramaic, and Koine Greek for modern Taiwanese readers, paired with 5,629 interactive original-language notes.
 
 ## Key Highlights
 
-- **Direct from the Original Languages:** Translated directly from Ancient Hebrew, Aramaic, and Koine Greek rather than copying older Chinese translations, delivering natural, modern Taiwanese Traditional Chinese prose without archaic phrasing.
-- **Familiar Classic Verses with Original-Language Notes:** Preserves beloved, widely recognized phrasing for classic verses and idioms while attaching inline notes (original text, transliteration, literal meaning, and cultural context) so readers get both familiarity and depth.
-- **Open & Easy to Patch on GitHub:** All 66 books are split into separate human-readable JSON files (`data/books/01-gen.json`–`66-rev.json`) with one-click **Edit on GitHub** / **Report Issue** links and automated PR validation (`scripts/validate.py`) for verse numbering, JSON integrity, and 1-to-1 note links.
+* **Direct from the Original Languages:** Translated directly from Ancient Hebrew, Aramaic, and Koine Greek rather than copying older Chinese translations, delivering natural, modern Taiwanese Traditional Chinese prose without archaic phrasing.
+* **Familiar Classic Verses with Original-Language Notes:** Preserves beloved, widely recognized phrasing for classic verses and idioms while attaching inline notes (original text, transliteration, literal meaning, and cultural context) so readers get both familiarity and depth.
+* **Open & Easy to Patch on GitHub:** All 66 books are split into separate human-readable JSON files (`data/books/01-gen.json`–`66-rev.json`) with one-click **Edit on GitHub** / **Report Issue** links and automated PR validation (`scripts/validate.py`) for verse numbering, JSON integrity, and 1-to-1 note links.
 
 ## Special Layout & Reading Experience
 
-- **Dual Themes (暖陽晨光 / 黑色莊嚴):** Switch between a warm sunlit light theme and a solemn dark theme with tuned reading contrast.
-- **Automatic Testament Crests & Watermarks:** Old Testament books display a **Menorah & Olive Branches** crest and subtle watermark; New Testament books automatically switch to a **Classical Gold-Line Cross & Wings** crest and watermark.
-- **Slide-Up Original-Language Note Drawer:** Tapping any highlighted phrase opens an interactive commentary sheet showing Hebrew/Aramaic (RTL) or Koine Greek text, transliteration, literal meaning, and cultural notes—keeping the source verse visible above the sheet with previous/next note navigation and swipe-down dismissal.
-- **Adaptive Reading Modes & Section Navigator:** Toggle between **paragraph** and **verse-by-verse** layouts, adjust text size, use the collapsible **book/chapter background tabs**, and jump across sections via the floating top-right section navigator.
-- **Global Search, Bookmarks & Verse Popover:** Fast full-Bible keyword search and direct reference jump (e.g., `約 3:16`), OT/NT scope filters, local chapter/verse bookmarks, and one-tap copy/share from any verse.
-- **Built-in Contributor Links:** Clean **Edit on GitHub** and **Report Issue** actions sit right beneath each chapter subtitle and inside every note drawer.
+* **Dual Themes (暖陽晨光 / 黑色莊嚴):** Switch between a warm sunlit light theme and a solemn dark theme with tuned reading contrast.
+* **Automatic Testament Crests & Watermarks:** Old Testament books display a **Menorah & Olive Branches** crest and subtle watermark; New Testament books automatically switch to a **Classical Gold-Line Cross & Wings** crest and watermark.
+* **Slide-Up Original-Language Note Drawer:** Tapping any highlighted phrase opens an interactive commentary sheet showing Hebrew/Aramaic (RTL) or Koine Greek text, transliteration, literal meaning, and cultural notes—keeping the source verse visible above the sheet with previous/next note navigation and swipe-down dismissal.
+* **Adaptive Reading Modes & Section Navigator:** Toggle between **paragraph** and **verse-by-verse** layouts, adjust text size, use the collapsible **book/chapter background tabs**, and jump across sections via the floating top-right section navigator.
+* **Global Search, Bookmarks & Verse Popover:** Fast full-Bible keyword search and direct reference jump (e.g., `約 3:16`), OT/NT scope filters, local chapter/verse bookmarks, and one-tap copy/share from any verse.
+* **Built-in Contributor Links:** Clean **Edit on GitHub** and **Report Issue** actions sit right beneath each chapter subtitle and inside every note drawer.
 
 ### Special Masoretic Scribal & Original-Bible Layouts
 
@@ -41,30 +41,30 @@ TDV preserves traditional Masoretic scroll typography and classical Hebrew poeti
 
 ## Quick Start
 
-- **Deploy to GitHub Pages:** Push this folder to `main`, then set **Settings → Pages → Source** to **GitHub Actions**. Edit and issue links auto-detect `*.github.io` repos (update `assets/js/config.js` only if using a custom domain).
-- **Preview Locally:** Run `python3 -m http.server 8000` in the repo root and open `http://localhost:8000`.
-- **Validate Changes:** Run `python3 scripts/validate.py` before opening a Pull Request.
+* **Deploy to GitHub Pages:** Push this folder to `main`, then set **Settings → Pages → Source** to **GitHub Actions**. Edit and issue links auto-detect `*.github.io` repos (update `assets/js/config.js` only if using a custom domain).
+* **Preview Locally:** Run `python3 -m http.server 8000` in the repo root and open `http://localhost:8000`.
+* **Validate Changes:** Run `python3 scripts/validate.py` before opening a Pull Request.
 
 ---
 
 # 繁體中文說明
 
-**台灣原典直譯本（TDV, Taiwanese Direct Version）**是一套收錄完整舊約與新約 66 卷（共 1,189 章）的開放原始碼繁體中文聖經，直接依據古希伯來文、亞蘭文與通用希臘文原典譯成適合現代台灣人閱讀的流暢書面語，並附有 5,629 則互動式原文與文化註釋。
+\*\*台灣原典直譯本（TDV, Taiwanese Direct Version）\*\*是一套收錄完整舊約與新約 66 卷（共 1,189 章）的開放原始碼繁體中文聖經，直接依據古希伯來文、亞蘭文與通用希臘文原典譯成適合現代台灣人閱讀的流暢書面語，並附有 5,629 則互動式原文與文化註釋。
 
 ## 三大核心特色
 
-- **原典直譯，貼近現代台灣語境：** 直接從古希伯來文、亞蘭文與通用希臘文重譯，跳脫傳統宗教腔調，呈現自然清晰、適合現代台灣讀者閱讀的繁體中文書面語。
-- **保留經典金句語感，並附原典註釋：** 遇到中文基督徒耳熟能詳的經典金句與慣用說法時，保留大家習慣的表達方式，同時在經文中加入互動註釋標記，補充原文、音譯、字面原意與歷史文化背景。
-- **開放共修，一鍵提交修訂：** 全書依國際標準三碼縮寫拆分為 66 份獨立 JSON 檔案（`data/books/01-gen.json`–`66-rev.json`），網頁內建 **「在 GitHub 編輯」** 與 **「回報建議」** 按鈕，並透過 `scripts/validate.py` 自動檢查節數順序、格式與註釋一對一連結。
+* **原典直譯，貼近現代台灣語境：** 直接從古希伯來文、亞蘭文與通用希臘文重譯，跳脫傳統宗教腔調，呈現自然清晰、適合現代台灣讀者閱讀的繁體中文書面語。
+* **保留經典金句語感，並附原典註釋：** 遇到中文基督徒耳熟能詳的經典金句與慣用說法時，保留大家習慣的表達方式，同時在經文中加入互動註釋標記，補充原文、音譯、字面原意與歷史文化背景。
+* **開放共修，一鍵提交修訂：** 全書依國際標準三碼縮寫拆分為 66 份獨立 JSON 檔案（`data/books/01-gen.json`–`66-rev.json`），網頁內建 **「在 GitHub 編輯」** 與 **「回報建議」** 按鈕，並透過 `scripts/validate.py` 自動檢查節數順序、格式與註釋一對一連結。
 
 ## 專屬排版與閱讀設計
 
-- **雙主題視覺（暖陽晨光／黑色莊嚴）：** 可依閱讀環境切換柔和明亮的「暖陽晨光」與沉靜內斂的「黑色莊嚴」主題，並針對長時間閱讀調整對比度與字距。
-- **新舊約專屬徽章與浮水印自動切換：** 閱讀舊約時自動顯示 **「七盞金燈台＋橄欖枝」** 徽章與淡雅背景浮水印；切換至新約時自動換成 **「古典金線十字架＋羽翼」** 徽章與浮水印。
-- **底部滑出式原文註釋抽屜：** 點擊經文中的高亮詞句即會彈出互動註釋卡片，顯示古希伯來文／亞蘭文（自動 RTL 右至左排版）或通用希臘文原文、音譯與文化解析；開啟時會自動將對應經節保留在抽屜上方方便對照，並支援上下則切換與下滑關閉。
-- **彈性排版與章節導覽：** 支援 **段落模式／逐節模式** 切換、字體大小調整、可折疊的 **書卷／章節背景分頁卡片**，以及右上角懸浮的段落快速導覽。
-- **全書搜尋、書籤與單節操作：** 內建全本 1,189 章關鍵字搜尋與經節直達（例如 `約 3:16`）、舊約／新約範圍篩選、本地書籤紀錄，以及點選任一經節即可複製分享的浮動選單。
-- **內建共修入口：** 每章副標題下方與每則註釋卡片內皆配置低調不干擾的 **「✎ 在 GitHub 編輯」** 與 **「⚑ 回報建議」** 連結。
+* **雙主題視覺（暖陽晨光／黑色莊嚴）：** 可依閱讀環境切換柔和明亮的「暖陽晨光」與沉靜內斂的「黑色莊嚴」主題，並針對長時間閱讀調整對比度與字距。
+* **新舊約專屬徽章與浮水印自動切換：** 閱讀舊約時自動顯示 **「七盞金燈台＋橄欖枝」** 徽章與淡雅背景浮水印；切換至新約時自動換成 **「古典金線十字架＋羽翼」** 徽章與浮水印。
+* **底部滑出式原文註釋抽屜：** 點擊經文中的高亮詞句即會彈出互動註釋卡片，顯示古希伯來文／亞蘭文（自動 RTL 右至左排版）或通用希臘文原文、音譯與文化解析；開啟時會自動將對應經節保留在抽屜上方方便對照，並支援上下則切換與下滑關閉。
+* **彈性排版與章節導覽：** 支援 **段落模式／逐節模式** 切換、字體大小調整、可折疊的 **書卷／章節背景分頁卡片**，以及右上角懸浮的段落快速導覽。
+* **全書搜尋、書籤與單節操作：** 內建全本 1,189 章關鍵字搜尋與經節直達（例如 `約 3:16`）、舊約／新約範圍篩選、本地書籤紀錄，以及點選任一經節即可複製分享的浮動選單。
+* **內建共修入口：** 每章副標題下方與每則註釋卡片內皆配置低調不干擾的 **「✎ 在 GitHub 編輯」** 與 **「⚑ 回報建議」** 連結。
 
 ### 馬所拉古卷與原典專屬版面一覽
 
@@ -88,9 +88,9 @@ TDV preserves traditional Masoretic scroll typography and classical Hebrew poeti
 
 ## 快速使用
 
-- **部署至 GitHub Pages：** 將本資料夾推送至 `main` 分支，於倉庫 **Settings → Pages → Source** 選擇 **GitHub Actions** 即可自動發布；在 `*.github.io` 網域下會自動偵測帳號與倉庫名稱（若使用自訂網域，請調整 `assets/js/config.js`）。
-- **本地預覽：** 於專案根目錄執行 `python3 -m http.server 8000`，再以瀏覽器開啟 `http://localhost:8000`。
-- **驗證資料：** 提交 Pull Request 前，可先執行 `python3 scripts/validate.py` 確認無格式或連結錯誤。
+* **部署至 GitHub Pages：** 將本資料夾推送至 `main` 分支，於倉庫 **Settings → Pages → Source** 選擇 **GitHub Actions** 即可自動發布；在 `*.github.io` 網域下會自動偵測帳號與倉庫名稱（若使用自訂網域，請調整 `assets/js/config.js`）。
+* **本地預覽：** 於專案根目錄執行 `python3 -m http.server 8000`，再以瀏覽器開啟 `http://localhost:8000`。
+* **驗證資料：** 提交 Pull Request 前，可先執行 `python3 scripts/validate.py` 確認無格式或連結錯誤。
 
 ## Repository Structure / 目錄結構
 
@@ -125,15 +125,13 @@ tdv/
 
 This project uses a dual-license structure so both the scripture text and the web reader can be freely reused and improved:
 
-- **Scripture translation, backgrounds & original-language notes (`data/`):** [CC0 1.0 Universal](LICENSE-CC0) (Public Domain Dedication) — 經文譯文、背景與原文註釋採 **CC0 1.0 公眾領域貢獻宣告**，可自由引用、改作、散布與商用。
-- **Website code, styles, scripts & workflows (`index.html`, `assets/`, `scripts/`, `.github/`):** [MIT License](LICENSE-MIT) — 網頁原始碼、樣式與自動化腳本採 **MIT 授權條款**。
+* **Scripture translation, backgrounds & original-language notes (`data/`):** [CC0 1.0 Universal](https://www.google.com/search?q=LICENSE-CC0) (Public Domain Dedication) — 經文譯文、背景與原文註釋採 **CC0 1.0 公眾領域貢獻宣告**，可自由引用、改作、散布與商用。
+* **Website code, styles, scripts & workflows (`index.html`, `assets/`, `scripts/`, `.github/`):** [MIT License](https://www.google.com/search?q=LICENSE-MIT) — 網頁原始碼、樣式與自動化腳本採 **MIT 授權條款**。
 
-See [LICENSE](LICENSE) for the full licensing summary.
+See [LICENSE](https://www.google.com/search?q=LICENSE) for the full licensing summary.
 
 ## Support the Project — 支持本計畫
 
 If you find **TDV (Taiwanese Direct Version)** helpful for your Bible study or ministry, you can support ongoing translation refinement and hosting on Ko-fi:
 
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20TDV-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/hwandy94)
-
-- Ko-fi: https://ko-fi.com/hwandy94
+* Ko-fi: https://ko-fi.com/hwandy94
