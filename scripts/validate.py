@@ -13,6 +13,12 @@ def main() -> int:
         payload = json.loads((ROOT / b["file"]).read_text(encoding="utf-8"))
         for idx, ch in enumerate(payload.get("chapters", []), 1):
             total_ch += 1
+            for tab in ch.get("bgTabs", []):
+                th = tab.get("html") or ""
+                if re.search(r"\{['\"](title|text)['\"]\s*:", th):
+                    errors.append(f"{b['book']} ch.{idx}: stringified dict in bgTabs '{tab.get('id')}'")
+                if "**" in th:
+                    errors.append(f"{b['book']} ch.{idx}: raw markdown bold in bgTabs '{tab.get('id')}'")
             notes = ch.get("notes", [])
             nids = [n.get("id") for n in notes]
             if len(nids) != len(set(nids)):
