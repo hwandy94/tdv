@@ -22,6 +22,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: python3 scripts/validate.py
       - run: python3 scripts/build_search_index.py
+      - run: python3 scripts/build_sitemap.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: '.' }

@@ -3,7 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TDV 台灣原典直譯本（Taiwanese Direct Version）— 全書互動閱讀版（創世記～啟示錄，全本 66 卷 1,189 章）</title>
+  <title>TDV 台灣原典直譯本（Taiwanese Direct Version）— 現代繁體中文聖經・全本 66 卷 1,189 章與原文註釋</title>
+  <meta name="description" content="台灣原典直譯本（TDV, Taiwanese Direct Version）— 收錄舊約與新約全本 66 卷 1,189 章，直接從古希伯來文、亞蘭文與通用希臘文譯成現代台灣繁體中文，附 5,629 則互動式希伯來文與希臘文原文註釋、13 處馬所拉古卷排版與全書搜尋。" />
+  <meta name="keywords" content="台灣原典直譯本, TDV, 現代繁體中文聖經, 希臘文原文註釋, 希伯來文原文註釋, 聖經原文直譯, 繁體中文聖經, 線上聖經, 馬所拉古卷, Taiwanese Direct Version" />
+  <meta name="author" content="TDV 台灣原典直譯本" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="dTJGXSJ5oIYG-UaiwCErNwkcFjRarDr_UZWmDhMdiZ8" />
+  <meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F0E0C" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://hwandy94.github.io/tdv/" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Open Graph (LINE, Threads, Facebook, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TDV 台灣原典直譯本" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://hwandy94.github.io/tdv/" />
+  <meta property="og:title" content="TDV 台灣原典直譯本 — 現代繁體中文聖經 × 5,629 則原文註釋" />
+  <meta property="og:description" content="直接從古希伯來文、亞蘭文與通用希臘文譯成現代台灣繁體中文。全本 66 卷 1,189 章免費線上閱讀，附互動式希伯來文／希臘文原文註釋、13 處馬所拉古卷排版與全書搜尋。" />
+  <meta property="og:image" content="https://hwandy94.github.io/tdv/assets/images/og-banner.jpg" />
+  <meta property="og:image:secure_url" content="https://hwandy94.github.io/tdv/assets/images/og-banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TDV 台灣原典直譯本（Taiwanese Direct Version）— 全本 66 卷 1,189 章現代繁體中文聖經與 5,629 則原文註釋" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TDV 台灣原典直譯本 — 現代繁體中文聖經 × 5,629 則原文註釋" />
+  <meta name="twitter:description" content="直接從古希伯來文、亞蘭文與通用希臘文譯成現代台灣繁體中文。全本 66 卷 1,189 章免費閱讀，附互動式原文與文化註釋。" />
+  <meta name="twitter:image" content="https://hwandy94.github.io/tdv/assets/images/og-banner.jpg" />
+  <meta name="twitter:image:alt" content="TDV 台灣原典直譯本（Taiwanese Direct Version）" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TDV 台灣原典直譯本（Taiwanese Direct Version）",
+      "alternateName": ["台灣原典直譯本", "TDV", "Taiwanese Direct Version"],
+      "url": "https://hwandy94.github.io/tdv/",
+      "inLanguage": "zh-Hant-TW",
+      "description": "收錄舊約與新約全本 66 卷 1,189 章的開放原始碼現代繁體中文聖經，直接從古希伯來文、亞蘭文與通用希臘文直譯，附 5,629 則互動式原文與文化註釋。",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -613,7 +658,8 @@
       <div id="heroHebrew" class="orig-lang-text text-3xl sm:text-4xl font-semibold tracking-wide mb-1"></div>
       <h1 id="heroTitle" class="font-reading text-2xl sm:text-3xl font-bold tracking-tight"></h1>
       <p id="heroSubtitle" class="text-xs sm:text-sm mt-2" style="color: var(--text-muted);"></p>
-      <div id="chapterContribBar" class="contrib-bar" aria-label="貢獻與回報">
+      <div id="chapterContribBar" class="contrib-bar" aria-label="分享與貢獻">
+        <button id="shareChapterLinkBtn" type="button" class="contrib-link">🔗 複製本章連結</button>
         <a id="editChapterGhLink" class="contrib-link" href="#" target="_blank" rel="noopener noreferrer">✎ 在 GitHub 編輯本卷</a>
         <a id="reportChapterGhLink" class="contrib-link" href="#" target="_blank" rel="noopener noreferrer">⚑ 回報翻譯／註釋建議</a>
         <a id="kofiSupportLink" class="contrib-link" href="https://ko-fi.com/hwandy94" target="_blank" rel="noopener noreferrer">☕ 支持本譯本</a>
@@ -672,12 +718,16 @@
     <section class="mt-12 card-surface rounded-2xl p-5 sm:p-6">
       <h3 class="font-semibold text-base mb-1">分享與底稿工具</h3>
       <p class="text-xs mb-4" style="color: var(--text-muted);">
-        可一鍵複製本章純文字貼到 LINE／社群，或下載全本 66 卷完整 Markdown 底稿。
+        可一鍵複製本章純文字或直達連結貼到 LINE／社群，或下載全本 66 卷完整 Markdown 底稿。
       </p>
       <div class="flex flex-wrap gap-2.5">
         <button id="copyChapterBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition hover:opacity-90 shadow-sm" style="background-color: var(--accent); color: var(--on-accent);">
           <i data-lucide="copy" class="w-4 h-4"></i>
           <span>複製本章純文字</span>
+        </button>
+        <button id="copyChapterLinkBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium subtle-surface hover:opacity-85 transition">
+          <i data-lucide="link" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span>複製本章直達連結</span>
         </button>
         <button id="downloadMdBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium subtle-surface hover:opacity-85 transition">
           <i data-lucide="download" class="w-4 h-4" style="color: var(--accent);"></i>

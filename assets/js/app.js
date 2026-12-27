@@ -7,10 +7,18 @@
   const MANIFEST = await manifestRes.json();
   const chaptersData = new Array(MANIFEST.totalChapters);
   const bookMetaByName = new Map();
+  const bookMetaBySlug = new Map();
+  const bookMetaByShortCode = new Map();
   const bookFetchPromises = new Map();
+
+  function getBookShortCode(slug) {
+    return String(slug || '').replace(/^\d+-/, '').toLowerCase();
+  }
 
   for (const b of MANIFEST.books) {
     bookMetaByName.set(b.book, b);
+    bookMetaBySlug.set(b.slug.toLowerCase(), b);
+    bookMetaByShortCode.set(getBookShortCode(b.slug), b);
     for (const ch of b.chapters) {
       chaptersData[ch.chIdx] = { book: b.book, chapter: ch.chapter, title: ch.title, subtitle: ch.subtitle, _stub: true, _bookFile: b.file, _bookSlug: b.slug, _startIdx: b.startIdx };
     }
@@ -146,6 +154,218 @@
     ];
 
     
+
+    const BOOK_URL_ALIASES = {
+      genesis: '01-gen',
+      exodus: '02-exo', exod: '02-exo',
+      leviticus: '03-lev',
+      numbers: '04-num',
+      deuteronomy: '05-deu', deut: '05-deu',
+      joshua: '06-jos', josh: '06-jos',
+      judges: '07-jdg', judg: '07-jdg',
+      ruth: '08-rut',
+      '1sam': '09-1sa', '1samuel': '09-1sa',
+      '2sam': '10-2sa', '2samuel': '10-2sa',
+      '1kgs': '11-1ki', '1kings': '11-1ki',
+      '2kgs': '12-2ki', '2kings': '12-2ki',
+      '1chr': '13-1ch', '1chronicles': '13-1ch',
+      '2chr': '14-2ch', '2chronicles': '14-2ch',
+      ezra: '15-ezr',
+      nehemiah: '16-neh',
+      esther: '17-est', esth: '17-est',
+      psalm: '19-psa', psalms: '19-psa', ps: '19-psa',
+      proverbs: '20-pro', prov: '20-pro',
+      ecclesiastes: '21-ecc', eccl: '21-ecc', qoh: '21-ecc',
+      song: '22-sng', sos: '22-sng', cant: '22-sng',
+      isaiah: '23-isa',
+      jeremiah: '24-jer',
+      lamentations: '25-lam',
+      ezekiel: '26-ezk', ezek: '26-ezk',
+      daniel: '27-dan',
+      hosea: '28-hos',
+      joel: '29-jol',
+      amos: '30-amo',
+      obadiah: '31-oba', obad: '31-oba',
+      jonah: '32-jon',
+      micah: '33-mic',
+      nahum: '34-nam', nah: '34-nam',
+      habakkuk: '35-hab',
+      zephaniah: '36-zep', zeph: '36-zep',
+      haggai: '37-hag',
+      zechariah: '38-zec', zech: '38-zec',
+      malachi: '39-mal',
+      matthew: '40-mat', matt: '40-mat', mt: '40-mat',
+      mark: '41-mrk', mk: '41-mrk',
+      luke: '42-luk', lk: '42-luk',
+      john: '43-jhn', jn: '43-jhn',
+      acts: '44-act',
+      romans: '45-rom',
+      '1cor': '46-1co', '1corinthians': '46-1co',
+      '2cor': '47-2co', '2corinthians': '47-2co',
+      galatians: '48-gal',
+      ephesians: '49-eph',
+      philippians: '50-php', phil: '50-php',
+      colossians: '51-col',
+      '1thes': '52-1th', '1thess': '52-1th', '1thessalonians': '52-1th',
+      '2thes': '53-2th', '2thess': '53-2th', '2thessalonians': '53-2th',
+      '1tim': '54-1ti', '1timothy': '54-1ti',
+      '2tim': '55-2ti', '2timothy': '55-2ti',
+      titus: '56-tit',
+      philemon: '57-phm', phlm: '57-phm',
+      hebrews: '58-heb',
+      james: '59-jas', jam: '59-jas',
+      '1pet': '60-1pe', '1peter': '60-1pe',
+      '2pet': '61-2pe', '2peter': '61-2pe',
+      '1john': '62-1jn',
+      '2john': '63-2jn',
+      '3john': '64-3jn',
+      jude: '65-jud',
+      revelation: '66-rev'
+    };
+
+    const bookMetaByZhAbbr = new Map();
+    for (const [bName, meta] of Object.entries(BOOK_META)) {
+      const bm = bookMetaByName.get(bName);
+      if (bm && meta.abbr) bookMetaByZhAbbr.set(meta.abbr, bm);
+    }
+
+    function resolveBookMeta(rawToken) {
+      const token = String(rawToken || '').trim();
+      if (!token) return null;
+      const lower = token.toLowerCase();
+      if (bookMetaBySlug.has(lower)) return bookMetaBySlug.get(lower);
+      if (bookMetaByShortCode.has(lower)) return bookMetaByShortCode.get(lower);
+      if (BOOK_URL_ALIASES[lower]) return bookMetaBySlug.get(BOOK_URL_ALIASES[lower]) || null;
+      if (bookMetaByName.has(token)) return bookMetaByName.get(token);
+      if (bookMetaByZhAbbr.has(token)) return bookMetaByZhAbbr.get(token);
+      return null;
+    }
+
+    function parseHashDeepLink(rawHash) {
+      let clean = String(rawHash || '').replace(/^#/, '').trim();
+      if (!clean) return null;
+      try { clean = decodeURIComponent(clean).trim(); } catch (e) {}
+      if (!clean) return null;
+
+      // Exact book only (e.g. #rom, #45-rom, #2jn, #約翰福音) -> chapter 1
+      const directBook = resolveBookMeta(clean);
+      if (directBook) {
+        return { chIdx: directBook.startIdx, verse: null, source: 'hash' };
+      }
+
+      // Full slug + chapter (+ optional verse), e.g. #45-rom-8 or #43-jhn-3:16 or #43-jhn-3-16
+      let m = clean.match(/^(\d{1,2}-[a-z0-9]+)[-_\s/]+(\d+)(?:[:.\-_](\d+))?$/i);
+      if (!m) {
+        // Short code / alias / Chinese book + chapter (+ optional verse), e.g. #rom-8, #jhn-3:16, #psalm-23, #約-3:16
+        m = clean.match(/^([1-3]?[a-z]+|[\u4e00-\u9fff]+)[-_\s/]*(\d+)(?:[:.\-_](\d+))?$/i);
+      }
+      if (!m) return null;
+
+      const bookMeta = resolveBookMeta(m[1]);
+      if (!bookMeta) return null;
+      const chNum = parseInt(m[2], 10);
+      if (!Number.isInteger(chNum) || chNum < 1 || chNum > bookMeta.chapterCount) return null;
+      const vNum = m[3] ? parseInt(m[3], 10) : null;
+      return {
+        chIdx: bookMeta.startIdx + (chNum - 1),
+        verse: Number.isInteger(vNum) && vNum > 0 ? vNum : null,
+        source: 'hash'
+      };
+    }
+
+    function parseQueryDeepLink(rawSearch) {
+      const params = new URLSearchParams(rawSearch || '');
+      const bParam = params.get('b') || params.get('book');
+      if (!bParam) return null;
+      const bookMeta = resolveBookMeta(bParam);
+      if (!bookMeta) return null;
+      const cParam = params.get('c') || params.get('chapter');
+      const chNum = cParam ? parseInt(cParam, 10) : 1;
+      if (!Number.isInteger(chNum) || chNum < 1 || chNum > bookMeta.chapterCount) return null;
+      const vParam = params.get('v') || params.get('verse');
+      const vNum = vParam ? parseInt(vParam, 10) : null;
+      return {
+        chIdx: bookMeta.startIdx + (chNum - 1),
+        verse: Number.isInteger(vNum) && vNum > 0 ? vNum : null,
+        source: 'query'
+      };
+    }
+
+    function parseDeepLinkFromLocation() {
+      return parseHashDeepLink(window.location.hash) || parseQueryDeepLink(window.location.search);
+    }
+
+    function buildShareUrl(ch, verseNum = null) {
+      const cfg = window.BIBLE_REPO_CONFIG;
+      const shortCode = getBookShortCode(ch && ch._bookSlug);
+      if (cfg && typeof cfg.shareUrl === 'function') {
+        return cfg.shareUrl(shortCode, ch ? ch.chapter : null, verseNum);
+      }
+      const base = 'https://hwandy94.github.io/tdv/';
+      if (!shortCode || !ch) return base;
+      return `${base}#${shortCode}-${ch.chapter}${verseNum ? ':' + verseNum : ''}`;
+    }
+
+    function buildHistoryUrl(ch, verseNum = null) {
+      const shortCode = getBookShortCode(ch && ch._bookSlug);
+      const params = new URLSearchParams(window.location.search);
+      ['b', 'c', 'v', 'book', 'chapter', 'verse'].forEach(k => params.delete(k));
+      const qs = params.toString();
+      const hash = shortCode && ch ? `#${shortCode}-${ch.chapter}${verseNum ? ':' + verseNum : ''}` : '';
+      return `${window.location.pathname}${qs ? '?' + qs : ''}${hash}`;
+    }
+
+    function syncUrlForChapter(ch, historyMode = 'push', verseNum = null) {
+      if (!ch || historyMode === 'none' || !window.history) return;
+      try {
+        const targetUrl = buildHistoryUrl(ch, verseNum);
+        const currentRel = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        const histState = { chapterIdx: state.chapterIdx, verse: verseNum || null };
+        if (historyMode === 'replace') {
+          window.history.replaceState(histState, '', targetUrl);
+        } else if (historyMode === 'push' && targetUrl !== currentRel) {
+          window.history.pushState(histState, '', targetUrl);
+        }
+      } catch (e) {}
+    }
+
+    function updateDocumentMeta(ch) {
+      if (!ch) return;
+      document.title = `${ch.book} 第 ${ch.chapter} 章 — TDV 台灣原典直譯本（Taiwanese Direct Version）`;
+      const notesCount = Array.isArray(ch.notes) ? ch.notes.length : 0;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) {
+        descMeta.setAttribute(
+          'content',
+          `${ch.book}第${ch.chapter}章（${ch.subtitle || ch.title}）— TDV 台灣原典直譯本，直接從古希伯來文／希臘文譯成現代台灣繁體中文，本章附 ${notesCount} 則互動式原文與文化註釋。`
+        );
+      }
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      const cfg = window.BIBLE_REPO_CONFIG;
+      if (canonicalEl && cfg) {
+        const params = new URLSearchParams(window.location.search);
+        const hasQueryDeepLink = params.has('b') || params.has('book');
+        canonicalEl.setAttribute(
+          'href',
+          hasQueryDeepLink && ch._bookSlug && typeof cfg.canonicalChapterUrl === 'function'
+            ? cfg.canonicalChapterUrl(ch._bookSlug, ch.chapter)
+            : cfg.siteUrl
+        );
+      }
+    }
+
+    function focusVerseInView(vNum) {
+      if (!vNum) return;
+      requestAnimationFrame(() => {
+        const el = document.getElementById('verse-' + vNum);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('verse-flash');
+          void el.offsetWidth;
+          el.classList.add('verse-flash');
+        }
+      });
+    }
 
     function isRtlScript(str) {
       return /[\u0590-\u05FF]/.test(str || '');
@@ -1003,13 +1223,16 @@
     }
 
     let __renderSeq = 0;
-    async function renderChapter(scrollTop = false) {
+    async function renderChapter(scrollTop = false, options = {}) {
+      const { historyMode = 'push', verse = null } = options;
       const seq = ++__renderSeq;
       closeNoteSheet();
       closeVersePopover();
       const ch = await ensureChapterLoaded(state.chapterIdx);
       if (seq !== __renderSeq || !ch) return;
       updateChapterContribLinks(ch);
+      syncUrlForChapter(ch, historyMode, verse);
+      updateDocumentMeta(ch);
       
 
       const isNTBook = getBookTestament(ch.book) === 'nt';
@@ -1091,7 +1314,7 @@
           const sid = btn.dataset.toggleScribal;
           if (scribalPlainOverride.has(sid)) scribalPlainOverride.delete(sid);
           else scribalPlainOverride.add(sid);
-          renderChapter(false);
+          renderChapter(false, { historyMode: 'none' });
         });
       });
 
@@ -1130,7 +1353,13 @@
       savePrefs();
       if (window.lucide) lucide.createIcons();
       updateScrollUI();
-      if (scrollTop) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); }
+      if (verse) {
+        focusVerseInView(verse);
+      } else if (scrollTop) {
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
     }
 
     function renderBgTabs() {
@@ -1405,11 +1634,13 @@
 
     function buildPlainCurrentChapter() {
       const ch = currentChapter();
-      let txt = `【${ch.title}｜原典直譯 2026 台灣現代版】\n\n`;
+      const chUrl = buildShareUrl(ch);
+      let txt = `【${ch.title}｜台灣原典直譯本 (TDV)】\n\n`;
       ch.sections.forEach(sec => {
         txt += `▍${sec.label}\n`;
         txt += sec.verses.map(v => `${v.num} ${v.plain}`).join('\n') + '\n\n';
       });
+      txt += `— 台灣原典直譯本 (TDV) ${chUrl}`;
       return txt.trim();
     }
 
@@ -1658,7 +1889,11 @@
       const ch = chaptersData[chIdx];
       const found = findVerseInChapter(ch, vNum);
       if (found) {
-        copyText(`「${found.plain}」—— ${ch.book} ${ch.chapter}:${vNum}（2026 台灣現代原典直譯版）`, `已複製${ch.book} ${ch.chapter}:${vNum}，可直接貼上分享！`);
+        const verseUrl = buildShareUrl(ch, vNum);
+        copyText(
+          `「${found.plain}」（${ch.book} ${ch.chapter}:${vNum}）\n— 台灣原典直譯本 (TDV) ${verseUrl}`,
+          `已複製 ${ch.book} ${ch.chapter}:${vNum}，可直接貼上分享！`
+        );
       }
       closeVersePopover();
     });
@@ -1735,20 +1970,7 @@
         const targetVerse = chBtn.dataset.tocVerse ? Number(chBtn.dataset.tocVerse) : null;
         state.chapterIdx = targetCh;
         closeTocDrawer();
-        if (targetVerse) {
-          renderChapter(false);
-          requestAnimationFrame(() => {
-            const el = document.getElementById('verse-' + targetVerse);
-            if (el) {
-              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              el.classList.remove('verse-flash');
-              void el.offsetWidth;
-              el.classList.add('verse-flash');
-            }
-          });
-        } else {
-          renderChapter(true);
-        }
+        renderChapter(!targetVerse, { verse: targetVerse });
         return;
       }
       const bookBtn = e.target.closest('[data-toc-book]');
@@ -1766,8 +1988,19 @@
     });
 
     document.getElementById('copyChapterBtn').addEventListener('click', () => {
-      copyText(buildPlainCurrentChapter(), '已複製本章純文字，可直接貼到 LINE 或社群！');
+      copyText(buildPlainCurrentChapter(), '已複製本章純文字（含直達連結），可直接貼到 LINE 或社群！');
     });
+
+    function copyCurrentChapterLink() {
+      const ch = currentChapter();
+      const url = buildShareUrl(ch);
+      copyText(url, `已複製 ${ch.book} 第 ${ch.chapter} 章直達連結！`);
+    }
+
+    const copyChapterLinkBtn = document.getElementById('copyChapterLinkBtn');
+    if (copyChapterLinkBtn) copyChapterLinkBtn.addEventListener('click', copyCurrentChapterLink);
+    const shareChapterLinkBtn = document.getElementById('shareChapterLinkBtn');
+    if (shareChapterLinkBtn) shareChapterLinkBtn.addEventListener('click', copyCurrentChapterLink);
 
     document.getElementById('downloadMdBtn').addEventListener('click', async () => {
       const md = await buildAllMarkdown();
@@ -2009,18 +2242,7 @@
       async function jumpToResult(chIdx, verseNum) {
         closeSearch();
         state.chapterIdx = chIdx;
-        await renderChapter(!verseNum);
-        if (verseNum) {
-          requestAnimationFrame(() => {
-            const vEl = document.getElementById('verse-' + verseNum);
-            if (vEl) {
-              vEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              vEl.classList.remove('verse-flash');
-              void vEl.offsetWidth;
-              vEl.classList.add('verse-flash');
-            }
-          });
-        }
+        await renderChapter(!verseNum, { verse: verseNum || null });
       }
 
       function parseRefQuery(raw) {
@@ -2205,8 +2427,44 @@
       });
     })();
 
+    function handleRouteChange(fallbackIdx = null) {
+      const link = parseDeepLinkFromLocation();
+      const nextIdx = link ? link.chIdx : fallbackIdx;
+      const targetVerse = link ? link.verse : null;
+      if (nextIdx === null || nextIdx < 0 || nextIdx >= chaptersData.length) return;
+      if (nextIdx !== state.chapterIdx) {
+        state.chapterIdx = nextIdx;
+        renderChapter(!targetVerse, { historyMode: 'none', verse: targetVerse });
+      } else if (targetVerse) {
+        focusVerseInView(targetVerse);
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      handleRouteChange(null);
+    });
+
+    window.addEventListener('popstate', (e) => {
+      const stateIdx = e.state && Number.isInteger(e.state.chapterIdx) ? e.state.chapterIdx : 0;
+      handleRouteChange(stateIdx);
+    });
+
     applyVisualPrefs();
-    renderChapter(false);
+
+    const initialDeepLink = parseDeepLinkFromLocation();
+    if (initialDeepLink) {
+      state.chapterIdx = initialDeepLink.chIdx;
+      try {
+        window.history.replaceState(
+          { chapterIdx: state.chapterIdx, verse: initialDeepLink.verse || null },
+          '',
+          `${window.location.pathname}${window.location.search}${window.location.hash}`
+        );
+      } catch (e) {}
+      renderChapter(false, { historyMode: 'none', verse: initialDeepLink.verse });
+    } else {
+      renderChapter(false, { historyMode: state.chapterIdx > 0 ? 'replace' : 'none' });
+    }
   
     
 })();
