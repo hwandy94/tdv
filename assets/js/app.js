@@ -403,6 +403,104 @@
     const booksSummary = getBooksSummary();
     const bookSummaryMap = new Map(booksSummary.map(b => [b.name, b]));
 
+    const SCRIBAL_CHAPTERS = [
+      {
+        book: '出埃及記', chapter: 15, range: '1–19', name: '海之歌',
+        badge: '海牆磚砌', hebrew: 'אריח על גבי לבנה',
+        desc: '三欄與兩欄交錯砌磚，象徵紅海左右立起如牆的波濤'
+      },
+      {
+        book: '民數記', chapter: 6, range: '24–26', name: '亞倫祭司三重祝福',
+        badge: '三階漸增', hebrew: 'ברכת כהנים',
+        desc: '呼應希伯來原文 3、5、7 詞金字塔結構，三行置中展開',
+        focusSec: 'n6-s3', focusVerse: 24
+      },
+      {
+        book: '民數記', chapter: 10, range: '35–36', name: '約櫃之歌',
+        badge: '倒置努恩', hebrew: 'נו״ן הפוכה',
+        desc: '前後以倒置希伯來字母 ׆ 括起，標誌為獨立聖禮段落',
+        focusVerse: 35
+      },
+      {
+        book: '申命記', chapter: 32, range: '1–43', name: '摩西之歌',
+        badge: '雙柱對仗', hebrew: 'אריח על גבי אריח',
+        desc: '左右雙柱平行對仗抄寫，象徵天與地作為兩位見證人'
+      },
+      {
+        book: '約書亞記', chapter: 12, range: '9–24', name: '三十一王全名錄',
+        badge: '君王名錄', hebrew: 'אריח על גבי אריח',
+        desc: '左側列迦南諸王、右側垂直對齊「一位」，呈現三十一王',
+        focusSec: 's12-2', focusVerse: 9
+      },
+      {
+        book: '士師記', chapter: 5, range: '1–31', name: '底波拉之歌',
+        badge: '凱歌磚砌', hebrew: 'אריח על גבי לבנה',
+        desc: '依馬所拉古卷規範，與〈海之歌〉同採交錯磚砌體抄寫'
+      },
+      {
+        book: '撒母耳記下', chapter: 22, range: '5–51', name: '大衛之歌',
+        badge: '雙柱對仗', hebrew: 'אריח על גבי אריח',
+        desc: '採平行雙柱詩體抄寫，展現大衛凱旋頌歌的對仗節奏',
+        focusSec: '2s22-2', focusVerse: 5
+      },
+      {
+        book: '以斯帖記', chapter: 9, range: '7–9', name: '哈曼十子名錄',
+        badge: '十子名錄', hebrew: 'עשרת בני המן',
+        desc: '十子直列成行並對齊「與（וְאֵת）」，傳統於普珥節一口氣誦讀',
+        focusVerse: 7
+      },
+      {
+        book: '詩篇', chapter: 119, range: '1–176', name: '二十二字母離合大詩',
+        badge: '八節離合詩', hebrew: 'א–ת · תהלים קיט',
+        desc: '全篇依 22 希伯來字母分為 22 組，每組 8 節以同字母起首'
+      },
+      {
+        book: '詩篇', chapter: 136, range: '1–26', name: '大哈利路亞',
+        badge: '對唱輪頌', hebrew: 'הלל הגדול',
+        desc: '聖殿禮儀雙欄應答：左領唱神蹟，右齊聲回應慈愛存到永遠'
+      },
+      {
+        book: '箴言', chapter: 31, range: '10–31', name: '才德女子離合頌',
+        badge: '字母離合詩', hebrew: 'אקרוסטיכון אלפביתי',
+        desc: '第 10–31 節依序以希伯來 22 字母 א–ת 起首頌讚才德婦女',
+        focusSec: 'sec-31-2', focusVerse: 10
+      },
+      {
+        book: '傳道書', chapter: 3, range: '2–8', name: '時間之詩',
+        badge: '雙欄對仗', hebrew: 'לכל זמן',
+        desc: '十四組生命正反對偶句（28 個時機）以左右雙欄平行對照'
+      },
+      {
+        book: '耶利米哀歌', chapter: 1, range: '1–22', name: '字母離合哀歌（一）',
+        badge: '字母離合詩', hebrew: 'אקרוסטיכון אלפביתי',
+        desc: '全章 22 節依序以希伯來 22 字母起首，哀悼荒涼的耶路撒冷'
+      },
+      {
+        book: '耶利米哀歌', chapter: 2, range: '1–22', name: '字母離合哀歌（二）',
+        badge: '字母離合詩', hebrew: 'אקרוסטיכון אלפביתי',
+        desc: '依古卷傳統 פ 列於 ע 之前，22 字母依序吟唱神怒臨城'
+      },
+      {
+        book: '耶利米哀歌', chapter: 3, range: '1–66', name: '三重字母離合哀歌',
+        badge: '三重離合詩', hebrew: 'אקרוסטיכון אלפביתי',
+        desc: '每連續 3 節共用同一希伯來字母起首（פ 先於 ע），極致哀嘆與盼望'
+      },
+      {
+        book: '耶利米哀歌', chapter: 4, range: '1–22', name: '字母離合哀歌（四）',
+        badge: '字母離合詩', hebrew: 'אקרוסטיכון אלפביתי',
+        desc: '依古卷傳統 פ 列於 ע 之前，對比昔日榮光與圍城慘景'
+      }
+    ].map(item => {
+      const bm = bookMetaByName.get(item.book);
+      return {
+        ...item,
+        abbr: (BOOK_META[item.book] && BOOK_META[item.book].abbr) || item.book.slice(0, 1),
+        chIdx: bm ? bm.startIdx + (item.chapter - 1) : -1
+      };
+    }).filter(item => item.chIdx >= 0);
+
+    const scribalChapterByIdx = new Map(SCRIBAL_CHAPTERS.map(item => [item.chIdx, item]));
+
     let state = {
       chapterIdx: 0,
       tocExpandedBook: null,
@@ -685,6 +783,7 @@
       document.getElementById('toggleBgBtn').setAttribute('aria-expanded', String(state.bgExpanded));
 
       if (window._ambientEngine) window._ambientEngine.setTheme(state.theme, state.showMotion);
+      syncScribalScrollHints();
     }
 
     // === Left Sideview Accordion Rendering with Testament Tabs & Categories ===
@@ -701,8 +800,46 @@
       });
 
       const acc = document.getElementById('tocBooksAccordion');
+      const filterInput = document.getElementById('tocBookFilter');
+      if (filterInput) {
+        filterInput.placeholder = state.tocTestament === 'scribal'
+          ? '篩選古卷版面（例如：海之歌、磚砌、離合詩）...'
+          : '快速篩選書卷（例如：詩篇、約翰）...';
+      }
 
-      if (state.tocTestament === 'bookmarks') {
+      if (state.tocTestament === 'scribal') {
+        const q = (state.tocFilter || '').trim().toLowerCase();
+        const filtered = SCRIBAL_CHAPTERS.filter(item =>
+          !q ||
+          item.book.toLowerCase().includes(q) ||
+          item.abbr.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          `${item.book}${item.chapter}`.toLowerCase().includes(q)
+        );
+        const bannerHtml = `<div class="px-2.5 py-2 rounded-xl text-[11px] leading-relaxed" style="background-color: var(--bg-subtle); color: var(--text-muted);">共 13 處經典經段（${SCRIBAL_CHAPTERS.length} 章、50 段落）保留馬所拉古卷抄寫體例與詩體結構，點擊直達該章專屬版面。</div>`;
+        if (filtered.length === 0) {
+          acc.innerHTML = bannerHtml + `<div class="text-xs text-center py-8" style="color: var(--text-muted);">找不到符合「${escapeHtml(state.tocFilter)}」的古卷版面</div>`;
+        } else {
+          acc.innerHTML = bannerHtml + filtered.map(item => {
+            const isCurr = item.chIdx === state.chapterIdx;
+            return `
+              <button type="button" data-scribal-ch="${item.chIdx}" class="scribal-dir-card${isCurr ? ' is-current' : ''}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-sm truncate" style="color: ${isCurr ? 'var(--accent)' : 'var(--text-main)'};">${item.book} ${item.chapter}:${item.range}</span>
+                  <span class="scribal-dir-badge">${item.badge}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="text-xs font-medium truncate" style="color: var(--text-main);">${item.name}</span>
+                  <span class="scribal-hebrew text-[11px] shrink-0" dir="rtl" style="color: var(--hebrew-color);">${item.hebrew}</span>
+                </div>
+                <p class="text-[0.72rem] leading-relaxed mt-1" style="color: var(--text-muted);">${item.desc}</p>
+              </button>
+            `;
+          }).join('');
+        }
+      } else if (state.tocTestament === 'bookmarks') {
         if (state.bookmarks.length === 0) {
           acc.innerHTML = `<div class="text-xs text-center py-10 px-4 leading-relaxed" style="color: var(--text-muted);">尚未收藏任何書籤。<br/>點擊任一「節號」可收藏單節經文，或點擊上方書籤圖示收藏整章（如詩篇 23:1、約翰福音 3:16）。</div>`;
         } else {
@@ -756,7 +893,10 @@
                 ${b.indices.map(idx => {
                   const c = chaptersData[idx];
                   const isCurr = idx === state.chapterIdx;
-                  return `<button type="button" data-toc-ch="${idx}" class="py-1.5 rounded-lg text-center text-xs font-semibold transition hover:opacity-85" style="background-color: ${isCurr ? 'var(--accent)' : 'var(--bg-card-solid)'}; color: ${isCurr ? 'var(--on-accent)' : 'var(--text-main)'}; border: 1px solid ${isCurr ? 'var(--accent)' : 'var(--border-line)'};">${c.chapter}</button>`;
+                  const scItem = scribalChapterByIdx.get(idx);
+                  const scCls = scItem ? ` toc-ch-has-scribal${isCurr ? ' toc-ch-is-curr' : ''}` : '';
+                  const scTitle = scItem ? ` title="含古卷專屬版面：${scItem.name}（${scItem.badge}）"` : '';
+                  return `<button type="button" data-toc-ch="${idx}"${scTitle} class="py-1.5 rounded-lg text-center text-xs font-semibold transition hover:opacity-85${scCls}" style="background-color: ${isCurr ? 'var(--accent)' : 'var(--bg-card-solid)'}; color: ${isCurr ? 'var(--on-accent)' : 'var(--text-main)'}; border: 1px solid ${isCurr ? 'var(--accent)' : 'var(--border-line)'};">${c.chapter}</button>`;
                 }).join('')}
               </div>`
             : '';
@@ -796,7 +936,12 @@
 
       if (window.lucide) lucide.createIcons();
 
-      if (scrollToExpanded && state.tocTestament !== 'bookmarks') {
+      if (scrollToExpanded && state.tocTestament === 'scribal') {
+        requestAnimationFrame(() => {
+          const curCard = acc.querySelector('.scribal-dir-card.is-current');
+          if (curCard) curCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else if (scrollToExpanded && state.tocTestament !== 'bookmarks') {
         const targetRowBook = state.tocExpandedBook || ch.book;
         if (targetRowBook) {
           requestAnimationFrame(() => {
@@ -807,10 +952,47 @@
       }
     }
 
-    function openTocDrawer(expandBookName) {
+    function renderScribalDirectory() {
+      const grid = document.getElementById('scribalDirectoryGrid');
+      if (!grid) return;
+      grid.innerHTML = SCRIBAL_CHAPTERS.map(item => {
+        const isCurr = item.chIdx === state.chapterIdx;
+        return `
+          <button type="button" data-scribal-ch="${item.chIdx}" class="scribal-dir-card${isCurr ? ' is-current' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm truncate" style="color: ${isCurr ? 'var(--accent)' : 'var(--text-main)'};">${item.book} ${item.chapter}:${item.range}</span>
+              <span class="scribal-dir-badge">${item.badge}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <span class="text-xs font-medium truncate" style="color: var(--text-main);">${item.name}</span>
+              <span class="scribal-hebrew text-[11px] shrink-0" dir="rtl" style="color: var(--hebrew-color);">${item.hebrew}</span>
+            </div>
+            <p class="text-[0.72rem] leading-snug mt-1 line-clamp-2" style="color: var(--text-muted);">${item.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToScribalChapter(chIdx) {
+      const item = scribalChapterByIdx.get(chIdx);
+      if (!item) return;
+      state.chapterIdx = item.chIdx;
+      closeTocDrawer();
+      renderChapter(!item.focusSec && !item.focusVerse, {
+        verse: item.focusVerse || null,
+        sectionId: item.focusSec || null,
+        forceScribal: true
+      });
+    }
+
+    function openTocDrawer(expandBookName, initialTab = null) {
       closeNoteSheet();
       state.tocExpandedBook = expandBookName || null;
-      if (state.tocTestament === 'bookmarks') state.tocTestament = 'all';
+      if (initialTab) {
+        state.tocTestament = initialTab;
+      } else if (state.tocTestament === 'bookmarks' || state.tocTestament === 'scribal') {
+        state.tocTestament = 'all';
+      }
       state.tocFilter = '';
       document.getElementById('tocBookFilter').value = '';
       renderTocModal(true);
@@ -863,7 +1045,8 @@
           return `<button type="button" data-sec-jump="${s.id}" class="section-nav-item"><span class="text-[11px] font-mono opacity-60 mt-0.5 shrink-0">${num}</span><span class="flex-1">${s.label}</span></button>`;
         }),
         `<div class="my-1.5 border-t" style="border-color: var(--border-line);"></div>`,
-        `<button type="button" data-sec-jump="section-glossary" class="section-nav-item"><span class="text-[11px] font-mono opacity-60 mt-0.5 shrink-0">註釋</span><span class="flex-1">本章原文註釋總覽（${ch.notes.length} 則）</span></button>`
+        `<button type="button" data-sec-jump="section-glossary" class="section-nav-item"><span class="text-[11px] font-mono opacity-60 mt-0.5 shrink-0">註釋</span><span class="flex-1">本章原文註釋總覽（${ch.notes.length} 則）</span></button>`,
+        `<button type="button" data-sec-jump="section-scribal-directory" class="section-nav-item"><span class="text-[11px] font-mono opacity-60 mt-0.5 shrink-0">古卷</span><span class="flex-1">古卷專屬版面一覽（${SCRIBAL_CHAPTERS.length} 章）</span></button>`
       ];
       list.innerHTML = rows.join('');
       closeSectionNav();
@@ -918,8 +1101,6 @@
 
     // === Masoretic Scribal Layout Renderer (Desktop & Mobile) ===
     const scribalPlainOverride = new Set();
-    const scribalScrollOverride = new Set();
-    const SCRIBAL_SCROLLABLE_TYPES = new Set(['brick-wall', 'two-columns', 'litany-refrain']);
 
     function splitVerseHtmlSafe(html, targetParts) {
       // Tokenize HTML tags vs plain text so we NEVER split inside <span class="note-trigger">...</span>
@@ -1033,11 +1214,7 @@
       return `<span id="verse-${v.num}" class="verse-span${bmCls}${hlCls}"><sup class="verse-num" tabindex="0" role="button" data-copy-verse="${v.num}" title="點擊收藏第 ${v.num} 節或複製經文">${v.num}</sup>${inner}</span>`;
     }
 
-    function renderScribalHeader(sec, meta, isPlain, isFullScroll) {
-      const canFullScroll = !isPlain && SCRIBAL_SCROLLABLE_TYPES.has(meta.type);
-      const scrollBtnHtml = canFullScroll
-        ? `<button type="button" class="scribal-toggle-btn scribal-scroll-btn${isFullScroll ? ' is-active' : ''}" data-scribal-type="${meta.type}" data-toggle-scribal-scroll="${sec.id}">${isFullScroll ? '手機適配' : '古卷全幅'}</button>`
-        : '';
+    function renderScribalHeader(sec, meta, isPlain) {
       return `
         <div class="scribal-header">
           <div class="scribal-badge-group">
@@ -1047,18 +1224,14 @@
             </div>
             <div class="scribal-desc">${meta.desc}</div>
           </div>
-          <div class="scribal-header-actions">
-            ${scrollBtnHtml}
-            <button type="button" class="scribal-toggle-btn" data-toggle-scribal="${sec.id}">
-              ${isPlain ? '切換為古卷版面' : '切換為一般排版'}
-            </button>
-          </div>
+          <button type="button" class="scribal-toggle-btn" data-toggle-scribal="${sec.id}">
+            ${isPlain ? '切換為古卷版面' : '切換為一般排版'}
+          </button>
         </div>
       `;
     }
 
-    function wrapScribalFullScroll(innerHtml, isFullScroll, label) {
-      if (!isFullScroll) return innerHtml;
+    function wrapScribalFullScroll(innerHtml, label) {
       return `
         <div class="scribal-scroll-wrap">
           <div class="scribal-scroll-hint" aria-hidden="true">↔ 左右滑動檢視原典${label}全幅版面</div>
@@ -1067,9 +1240,16 @@
       `;
     }
 
-    function renderScribalBody(sec, meta, isFullScroll = false) {
+    function syncScribalScrollHints() {
+      document.querySelectorAll('#scriptureContainer .scribal-scroll-wrap').forEach(wrap => {
+        const vp = wrap.querySelector('.scribal-scroll-viewport');
+        if (!vp) return;
+        wrap.classList.toggle('is-scrollable', vp.scrollWidth > vp.clientWidth + 2);
+      });
+    }
+
+    function renderScribalBody(sec, meta) {
       const type = meta.type;
-      const scrollCls = isFullScroll ? ' is-full-scroll' : '';
       if (type === 'brick-wall') {
         const rowsHtml = sec.verses.map((v, idx) => {
           const isThree = idx % 2 === 0;
@@ -1090,7 +1270,7 @@
           }
           return `<div id="verse-${v.num}" class="verse-span scribal-brick-row is-two${bmCls}${hlCls}"><div class="scribal-brick">${sup}${p0}</div><div class="scribal-sea-gap" aria-hidden="true"></div><div class="scribal-brick">${p1}</div></div>`;
         }).join('');
-        return wrapScribalFullScroll(`<div class="scribal-brick-wall font-reading${scrollCls}">${rowsHtml}</div>`, isFullScroll, '三欄磚砌');
+        return wrapScribalFullScroll(`<div class="scribal-brick-wall font-reading">${rowsHtml}</div>`, '三欄磚砌');
       }
 
       if (type === 'two-columns') {
@@ -1107,7 +1287,7 @@
           }
           return `<div id="verse-${v.num}" class="verse-span scribal-pillar-row${bmCls}${hlCls}"><div class="scribal-pillar-cell is-left">${sup}${parts[0] || ''}</div><div class="scribal-pillar-divider" aria-hidden="true"></div><div class="scribal-pillar-cell is-right">${rightPart}</div></div>`;
         }).join('');
-        return wrapScribalFullScroll(`<div class="scribal-two-cols font-reading${scrollCls}">${rowsHtml}</div>`, isFullScroll, '雙柱對仗');
+        return wrapScribalFullScroll(`<div class="scribal-two-cols font-reading">${rowsHtml}</div>`, '雙柱對仗');
       }
 
       if (type === 'king-list' || type === 'haman-sons') {
@@ -1204,7 +1384,7 @@
           const refPart = splitIdx !== -1 ? rawInner.slice(splitIdx + 2) : '';
           return `<div id="verse-${v.num}" class="verse-span scribal-litany-row${bmCls}${hlCls}"><div>${sup}${callPart}</div><div class="scribal-litany-refrain">${refPart}</div></div>`;
         }).join('');
-        return wrapScribalFullScroll(`<div class="scribal-litany font-reading${scrollCls}">${rows}</div>`, isFullScroll, '雙欄對唱');
+        return wrapScribalFullScroll(`<div class="scribal-litany font-reading">${rows}</div>`, '雙欄對唱');
       }
 
       if (type === 'time-poem') {
@@ -1231,7 +1411,7 @@
           }).join('');
           rows.push(`<div id="verse-${v.num}" class="verse-span${bmCls}${hlCls}">${pairHtml}</div>`);
         }
-        parts.push(`<div class="scribal-time-grid font-reading">${rows.join('')}</div>`);
+        parts.push(wrapScribalFullScroll(`<div class="scribal-time-grid font-reading">${rows.join('')}</div>`, '雙欄對仗'));
         if (after.length) parts.push(`<p class="verse-list text-left mt-3">${after.map(v => renderVerseSpan(v)).join(' ')}</p>`);
         return parts.join('');
       }
@@ -1265,12 +1445,15 @@
 
     let __renderSeq = 0;
     async function renderChapter(scrollTop = false, options = {}) {
-      const { historyMode = 'push', verse = null } = options;
+      const { historyMode = 'push', verse = null, sectionId = null, forceScribal = false } = options;
       const seq = ++__renderSeq;
       closeNoteSheet();
       closeVersePopover();
       const ch = await ensureChapterLoaded(state.chapterIdx);
       if (seq !== __renderSeq || !ch) return;
+      if (forceScribal) {
+        ch.sections.forEach(s => { if (s.scribalLayout) scribalPlainOverride.delete(s.id); });
+      }
       updateChapterContribLinks(ch);
       syncUrlForChapter(ch, historyMode, verse);
       updateDocumentMeta(ch);
@@ -1335,11 +1518,10 @@
       container.innerHTML = ch.sections.map(sec => {
         const meta = sec.scribalLayout;
         const isPlain = !meta || scribalPlainOverride.has(sec.id);
-        const isFullScroll = !isPlain && scribalScrollOverride.has(sec.id);
         const bodyHtml = isPlain
           ? `<p class="verse-list text-left">${sec.verses.map(v => renderVerseSpan(v)).join(' ')}</p>`
-          : renderScribalBody(sec, meta, isFullScroll);
-        const headerHtml = meta ? renderScribalHeader(sec, meta, isPlain, isFullScroll) : '';
+          : renderScribalBody(sec, meta);
+        const headerHtml = meta ? renderScribalHeader(sec, meta, isPlain) : '';
         return `
           <section id="${sec.id}" class="scroll-mt-20">
             <div class="font-sans text-xs font-semibold tracking-wider uppercase mb-3 flex items-center gap-2" style="color: var(--accent);">
@@ -1354,23 +1536,13 @@
       container.querySelectorAll('[data-toggle-scribal]').forEach(btn => {
         btn.addEventListener('click', () => {
           const sid = btn.dataset.toggleScribal;
-          if (scribalPlainOverride.has(sid)) {
-            scribalPlainOverride.delete(sid);
-          } else {
-            scribalPlainOverride.add(sid);
-            scribalScrollOverride.delete(sid);
-          }
+          if (scribalPlainOverride.has(sid)) scribalPlainOverride.delete(sid);
+          else scribalPlainOverride.add(sid);
           renderChapter(false, { historyMode: 'none' });
         });
       });
-      container.querySelectorAll('[data-toggle-scribal-scroll]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sid = btn.dataset.toggleScribalScroll;
-          if (scribalScrollOverride.has(sid)) scribalScrollOverride.delete(sid);
-          else scribalScrollOverride.add(sid);
-          renderChapter(false, { historyMode: 'none' });
-        });
-      });
+      syncScribalScrollHints();
+      requestAnimationFrame(syncScribalScrollHints);
 
       const prevBtn = document.getElementById('prevChapterBtn');
       const nextBtn = document.getElementById('nextChapterBtn');
@@ -1402,12 +1574,18 @@
       renderGlossary('');
 
       renderTocModal(false);
+      renderScribalDirectory();
       renderSectionNav();
       updateBookmarkButton();
       savePrefs();
       if (window.lucide) lucide.createIcons();
       updateScrollUI();
-      if (verse) {
+      if (sectionId) {
+        requestAnimationFrame(() => {
+          const secEl = document.getElementById(sectionId);
+          if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else if (verse) {
         focusVerseInView(verse);
       } else if (scrollTop) {
         document.documentElement.scrollTop = 0;
@@ -1718,6 +1896,7 @@
     const handleViewportChange = () => {
       syncFloatingTop();
       updateScrollUI();
+      syncScribalScrollHints();
     };
     window.addEventListener('resize', handleViewportChange, { passive: true });
     window.addEventListener('orientationchange', () => {
@@ -2007,7 +2186,34 @@
       renderTocModal(false);
     });
 
+    const toggleScribalDirBtn = document.getElementById('toggleScribalDirBtn');
+    if (toggleScribalDirBtn) {
+      toggleScribalDirBtn.addEventListener('click', () => {
+        const content = document.getElementById('scribalDirContent');
+        const label = document.getElementById('toggleScribalDirLabel');
+        if (!content) return;
+        const willExpand = content.classList.contains('hidden');
+        content.classList.toggle('hidden', !willExpand);
+        toggleScribalDirBtn.setAttribute('aria-expanded', String(willExpand));
+        if (label) label.textContent = willExpand ? '收合' : '展開';
+      });
+    }
+
+    const scribalDirGrid = document.getElementById('scribalDirectoryGrid');
+    if (scribalDirGrid) {
+      scribalDirGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scribal-ch]');
+        if (!btn) return;
+        jumpToScribalChapter(Number(btn.dataset.scribalCh));
+      });
+    }
+
     document.getElementById('tocBooksAccordion').addEventListener('click', (e) => {
+      const scribalBtn = e.target.closest('[data-scribal-ch]');
+      if (scribalBtn) {
+        jumpToScribalChapter(Number(scribalBtn.dataset.scribalCh));
+        return;
+      }
       const removeBm = e.target.closest('[data-remove-bm]');
       if (removeBm) {
         const key = removeBm.dataset.removeBm;
@@ -2358,6 +2564,7 @@
         if (!raw) {
           statusEl.textContent = '輸入書卷名、章節或關鍵字即時搜尋';
           list.innerHTML = defaultEmptyHtml;
+          if (window.lucide) lucide.createIcons();
           return;
         }
 
@@ -2453,6 +2660,12 @@
       });
 
       list.addEventListener('click', (e) => {
+        const openScribalBtn = e.target.closest('#searchOpenScribalBtn');
+        if (openScribalBtn) {
+          closeSearch();
+          openTocDrawer(null, 'scribal');
+          return;
+        }
         const qBtn = e.target.closest('[data-quick-query]');
         if (qBtn) {
           input.value = qBtn.dataset.quickQuery;
